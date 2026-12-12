@@ -150,7 +150,7 @@ class TestVLMExtractorExtract:
 @pytest.mark.integration
 def test_vlm_extractor_real_model_smoke():
     """
-    Smoke test that loads Qwen2.5-VL-2B-Instruct-4bit and runs one
+    Smoke test that loads Qwen2.5-VL-3B-Instruct-4bit and runs one
     inference pass on a synthetic 800×500 white image.
 
     Downloads ~1.5 GB on first run (cached subsequently).

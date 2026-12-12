@@ -1,0 +1,15 @@
+# VerifyLens: unit-test dependencies (pinned).
+#
+# Enough to run `pytest` on any OS without the model libraries: conftest.py
+# stands in for MLX and PaddleOCR when they are not installed.
+#
+#   python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+#   .venv/bin/python -m pytest
+numpy==2.5.5
+pillow==13.0.0
+psutil==7.2.2
+pydantic==2.14.4
+pytest==9.2.0
+pytest-asyncio==1.5.0
+PyYAML==6.0.4
+tqdm==4.70.1

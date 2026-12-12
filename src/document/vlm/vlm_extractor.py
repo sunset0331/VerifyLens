@@ -7,11 +7,10 @@ The VLM receives the ORIGINAL DOCUMENT IMAGE.
 It does NOT call PaddleOCR.
 It does NOT receive OCR text.
 
-Selected model: mlx-community/Qwen2.5-VL-2B-Instruct-4bit
+Selected model: mlx-community/Qwen2.5-VL-3B-Instruct-4bit
   - True multimodal: processes pixel data directly
   - 4-bit quantized for Apple Silicon (M-series)
   - Excellent document/layout understanding
-  - ~1.5 GB on disk, fits in 8 GB unified memory alongside other models
   - Uses mlx-vlm framework (same MLX backend as Approach 1)
   - Can be fine-tuned later with Unsloth (HF-compatible) when a GPU is available
 
@@ -71,7 +70,7 @@ class VLMExtractor(DocumentExtractor):
     """
     Approach 2 document extractor.
 
-    Pipeline:  PIL Image → Qwen2.5-VL-2B-Instruct (4-bit, MLX) → JSON
+    Pipeline:  PIL Image → Qwen2.5-VL-3B-Instruct (4-bit, MLX) → JSON
 
     The VLM receives the original document image directly.
     PaddleOCR is NOT called at any point in this pipeline.

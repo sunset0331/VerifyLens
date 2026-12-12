@@ -34,13 +34,10 @@ def merge(
         doc_type=vlm_doc_type if vlm_doc_type is not None else None
     )
 
-    # Note: If ocr_result failed completely (fields are all None), we still preserve vlm_doc_type as requested.
+    # If the OCR+LLM step failed completely (all fields None), vlm_doc_type is still kept.
 
-    # Build comprehensive metadata
-    # The OCRLLMExtractor records its own latency inside ocr_result.latency_ms (this is the LLM part).
-    # But wait, OCRLLMExtractor.latency_ms is just the LLM generation time. 
-    # To keep things clean, we will just use the ocr_result.latency_ms as ocr_llm_latency_ms,
-    # or rely on the hybrid extractor to measure the total time.
+    # Latency: ocr_result.latency_ms covers only the LLM generation step, not OCR.
+    # The hybrid extractor measures end-to-end time itself.
 
     # Modify raw output to reflect the merge for debugging
     try:
@@ -49,11 +46,10 @@ def merge(
     except Exception:
         raw_output_str = "{}"
 
-    # We determine json_valid if both the OCR output was mostly valid and we successfully merged
-    # Actually, the requirement says "Do not treat gender/address as meaningful... keep them in schema".
-    # json_valid should represent if we successfully parsed the expected JSON structure.
-    # Since we strictly control the merge, the final output is structurally valid.
-    
+    # json_valid is taken from the OCR+LLM step: did the LLM return parseable JSON.
+    # The merged fields are always schema-shaped. gender and address stay in the
+    # schema; the benchmark reporter treats them as non-discriminative fields.
+
     return ExtractionResult(
         fields=fields,
         extraction_mode="hybrid",

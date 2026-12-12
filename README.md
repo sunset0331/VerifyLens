@@ -126,6 +126,15 @@ PASSPORT Name: Kai Gole PHOTO Date of Birth: 30/05/2007 Passport No.: D1419610
    pip install -r requirements.txt
    ```
 
+### Running the unit tests
+The unit tests mock every model call, so they need only the light, pinned set in `requirements-dev.txt` (no MLX, PaddleOCR or PyTorch):
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+Tests that load real model weights are marked `integration` and are skipped by default.
+
 ## Usage Instructions
 
 ### Running Training

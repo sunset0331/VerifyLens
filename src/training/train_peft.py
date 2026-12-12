@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import time
 from pathlib import Path
 from typing import Dict, List
@@ -119,6 +120,7 @@ def main() -> None:
     parser.add_argument("--epochs", type=float, default=2.0)
     parser.add_argument("--max-steps", type=int, default=-1, help="Overrides --epochs when > 0 (smoke runs).")
     parser.add_argument("--lr", type=float, default=2e-4)
+    parser.add_argument("--warmup-frac", type=float, default=0.03, help="Share of optimizer steps used for warmup.")
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--grad-accum", type=int, default=2)
     parser.add_argument("--max-len", type=int, default=512)
@@ -141,6 +143,7 @@ def main() -> None:
 
     if not torch.cuda.is_available():
         raise SystemExit("A CUDA GPU is required (4-bit loading uses bitsandbytes).")
+    print("versions:", json.dumps(library_versions()), flush=True)
     set_seed(args.seed)
     use_bf16 = torch.cuda.is_bf16_supported()
     compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
@@ -182,6 +185,13 @@ def main() -> None:
     total = sum(p.numel() for p in model.parameters())
     print(f"trainable parameters: {trainable:,} of {total:,}")
 
+    # Warmup as an explicit step count: newer transformers releases dropped
+    # `warmup_ratio`, while `warmup_steps` (an int) works on every version.
+    steps_per_epoch = math.ceil(len(train_ds) / (args.batch_size * args.grad_accum))
+    total_steps = args.max_steps if args.max_steps > 0 else math.ceil(steps_per_epoch * args.epochs)
+    warmup_steps = max(1, round(args.warmup_frac * total_steps))
+    print(f"optimizer steps {total_steps}, warmup {warmup_steps}")
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
     training_args = TrainingArguments(
         output_dir=str(args.output_dir / "checkpoints"),
@@ -192,7 +202,7 @@ def main() -> None:
         gradient_accumulation_steps=args.grad_accum,
         learning_rate=args.lr,
         lr_scheduler_type="cosine",
-        warmup_ratio=0.03,
+        warmup_steps=warmup_steps,
         logging_steps=10,
         eval_strategy="epoch" if args.max_steps <= 0 else "steps",
         eval_steps=None if args.max_steps <= 0 else max(1, args.max_steps),
@@ -224,6 +234,8 @@ def main() -> None:
         "args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
         "target_modules": TARGET_MODULES,
         "compute_dtype": str(compute_dtype),
+        "optimizer_steps": total_steps,
+        "warmup_steps": warmup_steps,
         "trainable_params": trainable,
         "total_params": total,
         "train_rows": len(train_ds),

@@ -61,3 +61,6 @@ data/synthetic/
 .paddlex/
 eval_results.json
 kaggle_benchmark/adapters/
+
+# Generated datasets (rebuilt from seed by src/training/dataset.py)
+data/v2/

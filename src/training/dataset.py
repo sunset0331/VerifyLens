@@ -39,6 +39,8 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from faker import Faker
 
+from src.decision import id_numbers
+
 # ── Prompts (must match src/document/ocr_llm_extractor.py; a unit test checks) ──
 
 SYSTEM_PROMPT = (
@@ -141,30 +143,15 @@ def name_pools(seed: int, holdout_frac: float = 0.2) -> Dict[str, Dict[str, List
 
 # ── Field generators ─────────────────────────────────────────────────────────
 
-def _aadhaar_number(rng: random.Random) -> str:
-    return " ".join(str(rng.randint(1000, 9999)) for _ in range(3))
-
-
-def _pan_number(rng: random.Random) -> str:
-    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    return "".join(rng.choices(letters, k=5)) + "".join(rng.choices("0123456789", k=4)) + rng.choice(letters)
-
-
-def _passport_number(rng: random.Random) -> str:
-    return rng.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ") + str(rng.randint(1000000, 9999999))
-
-
-def _dl_number(rng: random.Random) -> str:
-    state = rng.choice(["MH", "DL", "KA", "TN", "UP", "GJ", "RJ"])
-    return f"{state}{rng.randint(10, 99)}{rng.randint(20180000, 20259999):08d}"
-
-
-DOC_NUMBER_FN = {
-    "aadhaar": _aadhaar_number,
-    "pan": _pan_number,
-    "passport": _passport_number,
-    "driving_license": _dl_number,
-}
+def make_doc_number(doc_type: str, surname: str, rng: random.Random) -> str:
+    """A synthetic number that satisfies its document's published format and check digit."""
+    if doc_type == "aadhaar":
+        return id_numbers.make_aadhaar(rng)
+    if doc_type == "pan":
+        return id_numbers.make_pan(rng, surname)
+    if doc_type == "passport":
+        return id_numbers.make_passport(rng)
+    return id_numbers.make_driving_licence(rng)
 
 
 def inject_ocr_noise(text: str, noise_prob: float, rng: random.Random, clean_prob: float = 0.2) -> str:
@@ -220,7 +207,7 @@ def make_document(
         "dob": fake.date_of_birth(minimum_age=18, maximum_age=70).strftime("%d/%m/%Y"),
         "gender": gender,
         "address": fake.address().replace("\n", ", "),
-        "doc_number": DOC_NUMBER_FN[doc_type](rng),
+        "doc_number": make_doc_number(doc_type, surname, rng),
         "doc_type": DOC_TYPES[doc_type],
         "issue_date": fake.date_between(start_date="-10y", end_date="today").strftime("%d/%m/%Y"),
         "expiry_date": fake.date_between(start_date="today", end_date="+10y").strftime("%d/%m/%Y"),

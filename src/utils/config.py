@@ -68,7 +68,7 @@ class APIConfig:
     host: str = "0.0.0.0"
     port: int = 8000
     max_image_size_mb: int = 10
-    confidence_threshold: float = 0.70
+    audit_log: str = "logs/decisions.jsonl"  # decision log without personal data; empty turns it off
 
 
 @dataclass

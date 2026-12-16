@@ -7,21 +7,23 @@ Extraction mode is controlled by config.extraction.mode:
   "ocr_llm"  →  OCRLLMExtractor  (Approach 1: image → PaddleOCR → text LLM → JSON)
   "vlm"      →  VLMExtractor     (Approach 2: image → VLM → JSON)
 
-Face verification is independent of the extraction mode and unchanged.
+Face verification is independent of the extraction mode. The verdict comes from
+the rule-based decision engine (src/decision/engine.py), with reason codes.
+
+Model libraries are imported on first use, so the server starts (and its tests
+run) without loading them.
 """
 
 from __future__ import annotations
 
 import asyncio
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 from PIL import Image
 
-from src.document.classifier import DocumentClassifier
-from src.document.extractor_router import get_extractor
-from src.face.detector import FaceDetector
-from src.face.embedder import FaceEmbedder
-from src.face.matcher import FaceMatcher
+from src.decision import audit
+from src.decision.engine import FaceSignal, Policy, decide
+from src.decision.masking import mask_fields
 from src.utils.config import config
 
 
@@ -43,13 +45,19 @@ class VerificationPipeline:
         self._extractor = None           # DocumentExtractor (OCRLLMExtractor or VLMExtractor)
         self._face_detector = None
         self._face_embedder = None
-        self._face_matcher = FaceMatcher()
+        self._face_matcher = None
         self.config = config
+        # One face threshold for the whole service: the matcher's and the policy's.
+        self.policy = Policy(face_approve_from=config.face.similarity_threshold)
 
     def _init_document_models(self):
         if not self._doc_classifier:
+            from src.document.classifier import DocumentClassifier
+
             self._doc_classifier = DocumentClassifier()
         if not self._extractor:
+            from src.document.extractor_router import get_extractor
+
             mode = getattr(getattr(self.config, "extraction", None), "mode", "ocr_llm")
             print(f"[Pipeline] Initializing document extractor: mode='{mode}'")
             self._extractor = get_extractor(mode=mode)
@@ -57,88 +65,79 @@ class VerificationPipeline:
 
     def _init_face_models(self):
         if not self._face_detector:
+            from src.face.detector import FaceDetector
+
             self._face_detector = FaceDetector()
         if not self._face_embedder:
+            from src.face.embedder import FaceEmbedder
+
             self._face_embedder = FaceEmbedder()
+        if not self._face_matcher:
+            from src.face.matcher import FaceMatcher
 
-    async def run(self, id_image: Image.Image, selfie_image: Image.Image) -> Dict[str, Any]:
+            self._face_matcher = FaceMatcher()
+
+    def _read_document(self, image: Image.Image) -> Dict[str, Any]:
+        """Classify one ID image and extract its fields."""
+        detected_type, scores = self._doc_classifier.classify(image)
+        extraction = self._extractor.extract(image)
+        return {"detected_type": detected_type, "scores": scores, "extraction": extraction,
+                "fields": extraction.fields.to_dict()}
+
+    async def run(
+        self,
+        id_image: Image.Image,
+        selfie_image: Image.Image,
+        second_id_image: Optional[Image.Image] = None,
+    ) -> Dict[str, Any]:
         """
-        Run the full KYC pipeline on the given document and selfie.
+        Run the full KYC pipeline on one or two ID documents and a selfie.
 
-        Returns
-        -------
-        dict with keys:
-            status, verdict, confidence, doc_type, doc_scores,
-            extracted_fields, extraction_mode, extractor_fallback, model_used,
-            face_match, face_score, error_message
+        Returns the fields of VerificationResponse. Aadhaar numbers are masked in
+        everything returned; the selfie is compared with the first document.
         """
-        loop = asyncio.get_event_loop()
-
-        # 1. Initialize models (blocking, only happens once)
+        loop = asyncio.get_running_loop()
         self._init_document_models()
         self._init_face_models()
 
-        # 2. Document Classification
-        doc_type, doc_scores = await loop.run_in_executor(
-            None, self._doc_classifier.classify, id_image
-        )
-
-        # 3. Start Face Verification concurrently (independent of document extraction)
+        # Face comparison runs alongside document reading; the two documents are read
+        # one after the other because they share one model.
         face_task = loop.run_in_executor(
-            None,
-            self._face_matcher.verify_pipeline,
-            self._face_detector,
-            self._face_embedder,
-            id_image,
-            selfie_image,
+            None, self._face_matcher.verify_pipeline, self._face_detector, self._face_embedder, id_image, selfie_image
         )
+        first = await loop.run_in_executor(None, self._read_document, id_image)
+        second = await loop.run_in_executor(None, self._read_document, second_id_image) if second_id_image else None
+        face = await face_task
 
-        # 4. Document Field Extraction
-        #    BOTH approaches receive the original id_image.
-        #    Approach 1 (ocr_llm): internally calls OCR then passes text to LLM.
-        #    Approach 2 (vlm):     passes the image directly to the VLM.
-        extraction_result = await loop.run_in_executor(
-            None, self._extractor.extract, id_image
-        )
+        documents = [{**d["fields"], "detected_type": d["detected_type"]} for d in (first, second) if d]
+        detected = face.get("error") is None
+        face_score = face.get("score") if detected else None
+        decision = decide(documents, FaceSignal(detected=detected, score=face_score), self.policy)
+        audit.append(decision.audit_record(), self.config.api.audit_log)
 
-        # 5. Await Face Verification
-        face_result = await face_task
-
-        # 6. Build final fields from ExtractionResult
-        #    No fusion with OCR fallback here — each approach stands alone.
-        extracted_fields = extraction_result.fields.to_dict()
-
-        # 7. Verdict logic
-        face_match = face_result.get("match", False)
-        face_score = face_result.get("score", 0.0)
-
-        if not face_match:
-            verdict = "REJECTED"
-        elif extracted_fields.get("doc_number") and extracted_fields.get("name"):
-            verdict = "APPROVED"
-        else:
-            verdict = "MANUAL_REVIEW"
-
-        overall_confidence = face_score if face_match else (1.0 - face_score)
-
+        extraction = first["extraction"]
         return {
             "status": "success",
-            "verdict": verdict,
-            "confidence": overall_confidence,
-            "doc_type": doc_type,
-            "doc_scores": doc_scores,
-            "extracted_fields": extracted_fields,
-            # Extraction transparency fields
-            "extraction_mode": extraction_result.extraction_mode,
-            "extractor_fallback": extraction_result.extractor_fallback,
-            "model_used": extraction_result.model,
-            "extraction_json_valid": extraction_result.json_valid,
-            "extraction_latency_ms": extraction_result.latency_ms,
-            "extraction_error": extraction_result.error,
+            "verdict": decision.verdict,
+            "decision_id": decision.decision_id,
+            "reasons": [r.to_dict() for r in decision.reasons],
+            "checks": decision.checks,
+            "confidence": face_score or 0.0,
+            "doc_type": first["detected_type"],
+            "doc_scores": first["scores"],
+            "extracted_fields": mask_fields(first["fields"], first["detected_type"]),
+            "second_document_fields": mask_fields(second["fields"], second["detected_type"]) if second else None,
+            # Extraction transparency fields (first document)
+            "extraction_mode": extraction.extraction_mode,
+            "extractor_fallback": extraction.extractor_fallback,
+            "model_used": extraction.model,
+            "extraction_json_valid": extraction.json_valid,
+            "extraction_latency_ms": extraction.latency_ms,
+            "extraction_error": extraction.error,
             # Face
-            "face_match": face_match,
+            "face_match": detected and face_score >= self.policy.face_approve_from,
             "face_score": face_score,
-            "error_message": face_result.get("error"),
+            "error_message": face.get("error"),
         }
 
 

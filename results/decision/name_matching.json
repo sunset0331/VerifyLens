@@ -1,0 +1,547 @@
+{
+  "settings": {
+    "per_kind": 400,
+    "seed": 42,
+    "costs": {
+      "review": 1.0,
+      "false_approve": 200.0,
+      "false_reject": 20.0
+    },
+    "different_rate": 0.02,
+    "mix": {
+      "identical": 0.5,
+      "reordered": 0.08,
+      "first_name_initial": 0.08,
+      "middle_part_dropped": 0.12,
+      "title_added": 0.02,
+      "parts_joined": 0.04,
+      "spelling_variant": 0.08,
+      "one_ocr_error": 0.08,
+      "unrelated": 0.4,
+      "same_surname": 0.3,
+      "same_first_name": 0.1,
+      "look_alike_first_name": 0.15,
+      "initial_wrong": 0.05
+    }
+  },
+  "methods": {
+    "exact": {
+      "reject_below": 0.0,
+      "approve_from": 1.0,
+      "auc_test": 0.5625,
+      "cost_per_application": 0.51,
+      "review_rate_same_person": 0.4999999999999999,
+      "wrong_reject_rate": 0.0,
+      "wrong_approve_rate": 0.0,
+      "by_kind": {
+        "identical": {
+          "n": 400,
+          "approve": 1.0,
+          "review": 0.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "reordered": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "first_name_initial": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "middle_part_dropped": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "title_added": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "parts_joined": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "spelling_variant": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "one_ocr_error": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "unrelated": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "same_surname": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "same_first_name": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "look_alike_first_name": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "initial_wrong": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        }
+      }
+    },
+    "token_sort": {
+      "reject_below": 0.38,
+      "approve_from": 0.96,
+      "auc_test": 0.885604140625,
+      "cost_per_application": 0.4502535,
+      "review_rate_same_person": 0.38519999999999993,
+      "wrong_reject_rate": 0.00019999999999999996,
+      "wrong_approve_rate": 0.013875000000000002,
+      "by_kind": {
+        "identical": {
+          "n": 400,
+          "approve": 1.0,
+          "review": 0.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "reordered": {
+          "n": 400,
+          "approve": 1.0,
+          "review": 0.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "first_name_initial": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "middle_part_dropped": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "title_added": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "parts_joined": {
+          "n": 400,
+          "approve": 0.285,
+          "review": 0.715,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "spelling_variant": {
+          "n": 400,
+          "approve": 0.29,
+          "review": 0.7075,
+          "reject": 0.0025,
+          "wrong": 1,
+          "wrong_ci95": [
+            0.0004,
+            0.014
+          ]
+        },
+        "one_ocr_error": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 1.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "unrelated": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 0.2675,
+          "reject": 0.7325,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "same_surname": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 0.9325,
+          "reject": 0.0675,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "same_first_name": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 0.9675,
+          "reject": 0.0325,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "look_alike_first_name": {
+          "n": 400,
+          "approve": 0.0925,
+          "review": 0.89,
+          "reject": 0.0175,
+          "wrong": 37,
+          "wrong_ci95": [
+            0.0679,
+            0.1249
+          ]
+        },
+        "initial_wrong": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 0.9975,
+          "reject": 0.0025,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        }
+      }
+    },
+    "name_matcher": {
+      "reject_below": 0.4,
+      "approve_from": 0.83,
+      "auc_test": 0.980924375,
+      "cost_per_application": 0.2387640000000001,
+      "review_rate_same_person": 0.058299999999999984,
+      "wrong_reject_rate": 0.0003999999999999999,
+      "wrong_approve_rate": 0.04275,
+      "by_kind": {
+        "identical": {
+          "n": 400,
+          "approve": 1.0,
+          "review": 0.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "reordered": {
+          "n": 400,
+          "approve": 1.0,
+          "review": 0.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "first_name_initial": {
+          "n": 400,
+          "approve": 0.9825,
+          "review": 0.0175,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "middle_part_dropped": {
+          "n": 400,
+          "approve": 0.9975,
+          "review": 0.0025,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "title_added": {
+          "n": 400,
+          "approve": 1.0,
+          "review": 0.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "parts_joined": {
+          "n": 400,
+          "approve": 1.0,
+          "review": 0.0,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "spelling_variant": {
+          "n": 400,
+          "approve": 0.935,
+          "review": 0.065,
+          "reject": 0.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "one_ocr_error": {
+          "n": 400,
+          "approve": 0.3525,
+          "review": 0.6425,
+          "reject": 0.005,
+          "wrong": 2,
+          "wrong_ci95": [
+            0.0014,
+            0.018
+          ]
+        },
+        "unrelated": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 0.0,
+          "reject": 1.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "same_surname": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 0.08,
+          "reject": 0.92,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "same_first_name": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 0.0825,
+          "reject": 0.9175,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        },
+        "look_alike_first_name": {
+          "n": 400,
+          "approve": 0.285,
+          "review": 0.715,
+          "reject": 0.0,
+          "wrong": 114,
+          "wrong_ci95": [
+            0.243,
+            0.3311
+          ]
+        },
+        "initial_wrong": {
+          "n": 400,
+          "approve": 0.0,
+          "review": 0.0,
+          "reject": 1.0,
+          "wrong": 0,
+          "wrong_ci95": [
+            0.0,
+            0.0095
+          ]
+        }
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "false_approve_cost": 50.0,
+      "different_rate": 0.01,
+      "reject_below": 0.4,
+      "approve_from": 0.71
+    },
+    {
+      "false_approve_cost": 50.0,
+      "different_rate": 0.02,
+      "reject_below": 0.4,
+      "approve_from": 0.71
+    },
+    {
+      "false_approve_cost": 50.0,
+      "different_rate": 0.05,
+      "reject_below": 0.4,
+      "approve_from": 0.83
+    },
+    {
+      "false_approve_cost": 200.0,
+      "different_rate": 0.01,
+      "reject_below": 0.4,
+      "approve_from": 0.83
+    },
+    {
+      "false_approve_cost": 200.0,
+      "different_rate": 0.02,
+      "reject_below": 0.4,
+      "approve_from": 0.83
+    },
+    {
+      "false_approve_cost": 200.0,
+      "different_rate": 0.05,
+      "reject_below": 0.4,
+      "approve_from": 0.83
+    },
+    {
+      "false_approve_cost": 500.0,
+      "different_rate": 0.01,
+      "reject_below": 0.4,
+      "approve_from": 0.83
+    },
+    {
+      "false_approve_cost": 500.0,
+      "different_rate": 0.02,
+      "reject_below": 0.4,
+      "approve_from": 0.83
+    },
+    {
+      "false_approve_cost": 500.0,
+      "different_rate": 0.05,
+      "reject_below": 0.4,
+      "approve_from": 0.9
+    }
+  ]
+}

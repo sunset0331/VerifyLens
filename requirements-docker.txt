@@ -1,0 +1,21 @@
+# VerifyLens: runtime dependencies for the Linux / Docker image (PyTorch back end, CPU).
+# PyTorch CPU wheels come from https://download.pytorch.org/whl/cpu (see Dockerfile).
+# facenet-pytorch is installed separately without dependencies: its metadata pins an
+# old PyTorch (< 2.3), while its code runs on current versions.
+torch==2.14.1
+torchvision==0.29.1
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
+huggingface-hub==2.8.0
+open-clip-torch==4.3.0
+paddlepaddle==3.3.1
+paddleocr==3.8.0
+fastapi==0.168.3
+uvicorn==0.58.0
+python-multipart==0.0.36
+pydantic==2.14.4
+PyYAML==6.0.5
+pillow==13.0.0
+numpy==2.5.5

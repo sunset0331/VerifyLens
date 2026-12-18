@@ -1,9 +1,23 @@
-import torch
+"""
+Integration check for scripts/convert_mlx_lora_to_peft.py: compares an MLX
+LoRA adapter with its converted PEFT copy. Needs both adapters under
+checkpoints/ plus torch, safetensors, peft and transformers, so it is marked
+`integration` and skipped by the default unit-test run.
+"""
 import json
 import os
-from safetensors.torch import load_file
-from peft import PeftConfig, PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
+
+import pytest
+
+pytestmark = pytest.mark.integration
+
+torch = pytest.importorskip("torch")
+load_file = pytest.importorskip("safetensors.torch").load_file
+_peft = pytest.importorskip("peft")
+PeftConfig, PeftModel = _peft.PeftConfig, _peft.PeftModel
+_transformers = pytest.importorskip("transformers")
+AutoModelForCausalLM = _transformers.AutoModelForCausalLM
+AutoTokenizer = _transformers.AutoTokenizer
 
 def test_weight_deltas():
     print("--- 1. Weight Delta Validation ---")

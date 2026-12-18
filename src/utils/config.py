@@ -25,7 +25,7 @@ class LoraConfig:
 
 @dataclass
 class VLMConfig:
-    name: str = "Qwen/Qwen2-VL-2B-Instruct"
+    name: str = "mlx-community/Qwen2.5-VL-3B-Instruct-4bit"
     load_in_4bit: bool = True
     bnb_4bit_compute_dtype: str = "float16"
     bnb_4bit_quant_type: str = "nf4"
@@ -48,7 +48,7 @@ class ExtractionConfig:
 
     mode : str
         'ocr_llm' — Approach 1: image → PaddleOCR → Qwen2.5-1.5B text LLM → JSON
-        'vlm'     — Approach 2: image → Qwen2.5-VL-2B (MLX) → JSON
+        'vlm'     — Approach 2: image → Qwen2.5-VL-3B (MLX) → JSON
         'hybrid'  — Approach 3: VLM for doc_type + OCR+LoRA for identity fields
     """
     mode: str = "ocr_llm"

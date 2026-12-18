@@ -1,18 +1,24 @@
-import sys
-import asyncio
-from PIL import Image
-import json
+"""Run the full VerifyLens pipeline on one ID image and one selfie.
 
-# Adjust sys.path to run from the root directory
-import os
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+Usage (from the repo root):
+    python scripts/verify_one.py <id_image> <selfie_image>
+"""
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+# Make `src` importable when run as a script from anywhere.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.api.pipeline import pipeline
 
 async def main():
     if len(sys.argv) < 3:
-        print("Usage: python test_single.py <path_to_id_image> <path_to_selfie_image>")
-        print("Example: python test_single.py data/synthetic/sample_aadhaar.jpg data/synthetic/sample_selfie.jpg")
+        print("Usage: python scripts/verify_one.py <path_to_id_image> <path_to_selfie_image>")
+        print("Example: python scripts/verify_one.py data/synthetic/sample_aadhaar.jpg data/synthetic/sample_selfie.jpg")
         sys.exit(1)
         
     id_path = sys.argv[1]
@@ -29,7 +35,7 @@ async def main():
         sys.exit(1)
         
     print("\nRunning VerifyLens Pipeline...")
-    print("(Note: First run will load all models including the fine-tuned VLM, which takes a few seconds)\n")
+    print("(The first run loads all models, which takes a while.)\n")
     
     result = await pipeline.run(id_image, selfie_image)
     

@@ -1,5 +1,15 @@
+"""Run the image benchmark (src/evaluation/runner.py) on the synthetic KYC set.
+
+Usage (from the repo root):
+    python scripts/run_image_benchmark.py --dataset data/synthetic/benchmark.jsonl
+"""
 import argparse
-from src.evaluation.runner import run_kyc_benchmark
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.evaluation.runner import run_kyc_benchmark  # noqa: E402
 
 def main():
     parser = argparse.ArgumentParser(description="Run VerifyLens Benchmarks")

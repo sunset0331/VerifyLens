@@ -2,6 +2,8 @@
 # PyTorch CPU wheels come from https://download.pytorch.org/whl/cpu (see Dockerfile).
 # facenet-pytorch is installed separately without dependencies: its metadata pins an
 # old PyTorch (< 2.3), while its code runs on current versions.
+# numpy and PyYAML sit below their newest releases because paddlex (pulled in by
+# paddleocr) needs numpy < 2.4 and exactly PyYAML 6.0.2.
 torch==2.14.1
 torchvision==0.29.1
 transformers==5.27.1
@@ -16,6 +18,6 @@ fastapi==0.168.3
 uvicorn==0.58.0
 python-multipart==0.0.36
 pydantic==2.14.4
-PyYAML==6.0.5
+PyYAML==6.0.2
 pillow==13.0.0
-numpy==2.5.5
+numpy==2.3.5

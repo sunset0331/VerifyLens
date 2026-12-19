@@ -45,7 +45,8 @@ class HFOCRLLMExtractor(OCRLLMExtractor):
 
         self._device = "cuda" if torch.cuda.is_available() else "cpu"
         if self._device == "cuda":
-            dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+            # bfloat16 only where the hardware has it (Ampere, 8.0+); a T4 only emulates it, slowly
+            dtype = torch.bfloat16 if tuple(torch.cuda.get_device_capability(0)) >= (8, 0) else torch.float16
         else:
             dtype = torch.float32
         print(f"[HFOCRLLMExtractor] Loading model: {self._model_path} on {self._device}")

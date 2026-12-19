@@ -35,6 +35,7 @@ from typing import Dict, List
 import torch
 
 from src.training.dataset import with_schema_prompt
+from src.training.hardware import native_bf16
 from src.training.scoring import markdown_report, parse_json_output, score_row, summarise
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
@@ -85,7 +86,7 @@ def main() -> None:
 
     if not torch.cuda.is_available():
         raise SystemExit("A CUDA GPU is required (4-bit loading uses bitsandbytes).")
-    compute_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    compute_dtype = torch.bfloat16 if native_bf16() else torch.float16
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     if tokenizer.pad_token_id is None:

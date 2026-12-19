@@ -58,9 +58,21 @@ class VerificationPipeline:
         if not self._extractor:
             from src.document.extractor_router import get_extractor
 
-            mode = getattr(getattr(self.config, "extraction", None), "mode", "ocr_llm")
-            print(f"[Pipeline] Initializing document extractor: mode='{mode}'")
-            self._extractor = get_extractor(mode=mode)
+            ex = self.config.extraction
+            print(f"[Pipeline] Initializing document extractor: mode='{ex.mode}'")
+            # Pass the configured models through; before, the router always used its defaults.
+            self._extractor = get_extractor(
+                mode=ex.mode,
+                vlm_model=ex.vlm_model,
+                vlm_max_new_tokens=ex.vlm_max_new_tokens,
+                vlm_temperature=ex.vlm_temperature,
+                vlm_resize_max_px=ex.vlm_resize_max_px,
+                ocr_llm_model=ex.ocr_llm_model,
+                ocr_llm_adapter_path=ex.ocr_llm_adapter_path,
+                ocr_llm_max_tokens=ex.ocr_llm_max_tokens,
+                hf_model=ex.hf_model,
+                hf_adapter=ex.hf_adapter or None,
+            )
             print(f"[Pipeline] Document extractor ready: {self._extractor.model_name}")
 
     def _init_face_models(self):

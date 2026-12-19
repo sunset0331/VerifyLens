@@ -1,0 +1,13 @@
+.git
+.venv*
+**/__pycache__
+data/
+checkpoints/
+results/
+logs/
+dist/
+kaggle/
+kaggle_benchmark/
+tests/
+*.md
+!README.md

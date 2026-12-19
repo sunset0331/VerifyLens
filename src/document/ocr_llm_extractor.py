@@ -107,6 +107,14 @@ class OCRLLMExtractor(DocumentExtractor):
             self._model, self._tokenizer = load(self._model_path)
             self._using_adapter = False
 
+    def _generate(self, prompt: str) -> str:
+        """Greedy generation with MLX. Other back ends override this and _load_llm."""
+        from mlx_lm import generate
+        from mlx_lm.sample_utils import make_sampler
+
+        return generate(self._model, self._tokenizer, prompt=prompt, max_tokens=self._max_tokens,
+                        verbose=False, sampler=make_sampler(temp=0))
+
     def _get_ocr(self) -> OCRExtractor:
         if self._ocr is None:
             self._ocr = OCRExtractor()
@@ -127,9 +135,6 @@ class OCRLLMExtractor(DocumentExtractor):
         """
         Full Approach 1 pipeline: image → OCR → text LLM → DocumentFields.
         """
-        from mlx_lm import generate
-        from mlx_lm.sample_utils import make_sampler
-
         # ── Step 1: OCR ──────────────────────────────────────────────────────
         try:
             ocr_result = self._get_ocr().extract(image)
@@ -175,14 +180,7 @@ class OCRLLMExtractor(DocumentExtractor):
         # ── Step 3: Generate ──────────────────────────────────────────────────
         t0 = time.perf_counter()
         try:
-            raw_output = generate(
-                self._model,
-                self._tokenizer,
-                prompt=prompt,
-                max_tokens=self._max_tokens,
-                verbose=False,
-                sampler=make_sampler(temp=0),
-            )
+            raw_output = self._generate(prompt)
         except Exception as e:
             return ExtractionResult(
                 fields=DocumentFields(),

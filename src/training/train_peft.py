@@ -29,6 +29,8 @@ from typing import Dict, List
 import torch
 from torch.utils.data import Dataset
 
+from src.training.hardware import native_bf16
+
 DEFAULT_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
@@ -145,7 +147,7 @@ def main() -> None:
         raise SystemExit("A CUDA GPU is required (4-bit loading uses bitsandbytes).")
     print("versions:", json.dumps(library_versions()), flush=True)
     set_seed(args.seed)
-    use_bf16 = torch.cuda.is_bf16_supported()
+    use_bf16 = native_bf16()  # float16 on a T4: bfloat16 is only emulated there
     compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)

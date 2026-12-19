@@ -28,7 +28,7 @@ import sys
 import tarfile
 import time
 
-MODE = "smoke"  # "smoke" or "full"
+MODE = "full"  # "smoke" or "full"
 
 OUT = "/kaggle/working/out"
 CODE = "/tmp/VerifyLens"

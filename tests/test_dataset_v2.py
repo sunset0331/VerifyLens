@@ -75,3 +75,26 @@ def test_training_prompt_matches_inference_prompt():
 
     assert ds.SYSTEM_PROMPT == ex._SYSTEM_PROMPT
     assert ds.EXTRACTION_QUESTION == ex._EXTRACTION_QUESTION
+
+
+def test_schema_prompt_names_every_field_and_doc_type():
+    for field in ds.EXTRACTION_FIELDS:
+        assert f'"{field}"' in ds.SCHEMA_SYSTEM_PROMPT
+    for label in ds.DOC_TYPES.values():
+        assert f'"{label}"' in ds.SCHEMA_SYSTEM_PROMPT
+    assert ds.SCHEMA_SYSTEM_PROMPT.startswith(ds.SYSTEM_PROMPT)
+
+
+def test_with_schema_prompt_only_swaps_the_system_message():
+    row = ds.format_row("NAME RAVI SHARMA", ds.EXTRACTION_QUESTION, {"name": "Ravi Sharma"})
+    convo = row["messages"][:-1]
+    swapped = ds.with_schema_prompt(convo)
+    assert swapped[0] == {"role": "system", "content": ds.SCHEMA_SYSTEM_PROMPT}
+    assert swapped[1:] == convo[1:]
+    assert convo[0]["content"] == ds.SYSTEM_PROMPT  # the input is not modified
+
+
+def test_schema_prompt_never_reaches_training_rows(tmp_path):
+    ds.build_dataset(tmp_path, seed=3, **SMALL)
+    for row in _read(tmp_path / "train.jsonl"):
+        assert row["messages"][0]["content"] == ds.SYSTEM_PROMPT

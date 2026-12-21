@@ -102,3 +102,10 @@ def test_bad_uploads_are_client_errors(post, monkeypatch):
     assert res.status_code == 400 and "id_image" in res.json()["detail"]
     monkeypatch.setattr(server.config.api, "max_image_size_mb", 0)
     assert post(AADHAAR)[0].status_code == 413
+
+
+def test_response_reports_time_per_step(post):
+    body = post(AADHAAR, PAN)[0].json()
+    steps = body["timings_ms"]
+    assert {"doc1_classify", "doc2_classify", "face", "decision", "total"} <= steps.keys()
+    assert all(isinstance(ms, float) and ms >= 0 for ms in steps.values())

@@ -72,3 +72,7 @@ class VerificationResponse(BaseModel):
     error_message: Optional[str] = Field(
         None, description="Error details if status is 'error'"
     )
+    timings_ms: Dict[str, float] = Field(
+        default_factory=dict,
+        description="Milliseconds per step: docN_classify, docN_ocr, docN_llm, face, decision, total",
+    )

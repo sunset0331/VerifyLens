@@ -17,6 +17,7 @@ run) without loading them.
 from __future__ import annotations
 
 import asyncio
+import time
 from typing import Any, Dict, Optional
 
 from PIL import Image
@@ -52,6 +53,9 @@ class VerificationPipeline:
 
     def _init_document_models(self):
         if not self._doc_classifier:
+            from src.utils.runtime import apply_cpu_threads
+
+            apply_cpu_threads(self.config.runtime.cpu_threads)
             from src.document.classifier import DocumentClassifier
 
             self._doc_classifier = DocumentClassifier()
@@ -90,11 +94,19 @@ class VerificationPipeline:
             self._face_matcher = FaceMatcher()
 
     def _read_document(self, image: Image.Image) -> Dict[str, Any]:
-        """Classify one ID image and extract its fields."""
+        """Classify one ID image and extract its fields, timing each step."""
+        t0 = time.perf_counter()
         detected_type, scores = self._doc_classifier.classify(image)
+        classify_ms = _ms_since(t0)
         extraction = self._extractor.extract(image)
+        timings = {"classify": classify_ms, "ocr": extraction.ocr_latency_ms, "llm": extraction.latency_ms}
         return {"detected_type": detected_type, "scores": scores, "extraction": extraction,
-                "fields": extraction.fields.to_dict()}
+                "fields": extraction.fields.to_dict(), "timings": timings}
+
+    def _compare_faces(self, id_image: Image.Image, selfie_image: Image.Image) -> Dict[str, Any]:
+        t0 = time.perf_counter()
+        face = self._face_matcher.verify_pipeline(self._face_detector, self._face_embedder, id_image, selfie_image)
+        return {**face, "ms": _ms_since(t0)}
 
     async def run(
         self,
@@ -111,12 +123,11 @@ class VerificationPipeline:
         loop = asyncio.get_running_loop()
         self._init_document_models()
         self._init_face_models()
+        start = time.perf_counter()
 
         # Face comparison runs alongside document reading; the two documents are read
         # one after the other because they share one model.
-        face_task = loop.run_in_executor(
-            None, self._face_matcher.verify_pipeline, self._face_detector, self._face_embedder, id_image, selfie_image
-        )
+        face_task = loop.run_in_executor(None, self._compare_faces, id_image, selfie_image)
         first = await loop.run_in_executor(None, self._read_document, id_image)
         second = await loop.run_in_executor(None, self._read_document, second_id_image) if second_id_image else None
         face = await face_task
@@ -124,8 +135,12 @@ class VerificationPipeline:
         documents = [{**d["fields"], "detected_type": d["detected_type"]} for d in (first, second) if d]
         detected = face.get("error") is None
         face_score = face.get("score") if detected else None
+        t0 = time.perf_counter()
         decision = decide(documents, FaceSignal(detected=detected, score=face_score), self.policy)
         audit.append(decision.audit_record(), self.config.api.audit_log)
+        timings = {f"doc{i}_{step}": ms for i, d in enumerate((first, second), start=1) if d
+                   for step, ms in d["timings"].items() if ms is not None}
+        timings.update(face=face["ms"], decision=_ms_since(t0), total=_ms_since(start))
 
         extraction = first["extraction"]
         return {
@@ -150,7 +165,14 @@ class VerificationPipeline:
             "face_match": detected and face_score >= self.policy.face_approve_from,
             "face_score": face_score,
             "error_message": face.get("error"),
+            # Milliseconds per step; the face step runs alongside the documents, so the
+            # steps add up to more than "total".
+            "timings_ms": timings,
         }
+
+
+def _ms_since(t0: float) -> float:
+    return round((time.perf_counter() - t0) * 1000, 1)
 
 
 pipeline = VerificationPipeline()

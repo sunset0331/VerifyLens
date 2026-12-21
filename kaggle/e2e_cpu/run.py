@@ -42,6 +42,24 @@ CORES, THREADS = "0,1", 2
 SETTINGS = {"smoke": {"size": "smoke", "ablation_docs": 4}, "full": {"size": "full", "ablation_docs": 60}}
 
 
+WARM = """
+import json, sys
+from pathlib import Path
+from PIL import Image
+sys.path.insert(0, ".")
+from src.api.pipeline import pipeline
+
+pipeline._init_document_models()
+pipeline._init_face_models()
+cases = Path(sys.argv[1])
+case = json.loads((cases / "cases.jsonl").read_text().splitlines()[0])
+text = pipeline._extractor.read_text(Image.open(cases / case["files"]["pan"]))
+print("OCR check:", text)
+if not text.strip():
+    raise SystemExit("OCR read nothing from a test card")
+"""
+
+
 def sh(cmd: str, env=None) -> None:
     print(f"\n$ {cmd}", flush=True)
     subprocess.run(cmd, shell=True, check=True, env=env, cwd=CODE if os.path.exists(CODE) else None)
@@ -121,9 +139,12 @@ def main() -> None:
 
     # Download every model once, so the server's cold start is loading from disk, as it
     # would be in an image with the models baked in, not downloading.
+    # Then read one card, and stop here if OCR returns nothing: an hour of empty reads
+    # would otherwise look like a run.
     t0 = time.time()
-    sh(f"{PY} -c 'from src.api.pipeline import pipeline; pipeline._init_document_models(); "
-       f"pipeline._init_face_models(); pipeline._extractor._get_ocr()._get_engine()'", env=env)
+    with open("/tmp/warm.py", "w") as f:
+        f.write(WARM)
+    sh(f"{PY} /tmp/warm.py {CASES}", env=env)
     download_minutes = round((time.time() - t0) / 60, 1)
 
     # 3-4. The server on two cores, and every application over HTTP.

@@ -99,13 +99,10 @@ def main() -> None:
     print(f"mode={MODE} commit={commit} python={platform.python_version()} cpu={cpu_model()} "
           f"cores={os.cpu_count()}", flush=True)
 
-    # 1. The Docker image's packages, in a clean environment (see Dockerfile).
-    try:
-        sh(f"{sys.executable} -m venv {VENV}")
-    except subprocess.CalledProcessError:  # no ensurepip in this Python: let uv make the environment
-        sh(f"{sys.executable} -m pip install -q uv")
-        sh(f"{sys.executable} -m uv venv --seed {VENV}")
-    sh(f"{PY} -m pip install -q --upgrade pip")
+    # 1. The Docker image's packages, in a clean environment on the image's Python (3.12;
+    # Kaggle's own is newer and has no ensurepip). uv fetches that Python if needed.
+    sh(f"{sys.executable} -m pip install -q uv")
+    sh(f"{sys.executable} -m uv venv --clear --seed --python 3.12 {VENV}")
     sh(f"{PY} -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-docker.txt")
     sh(f"{PY} -m pip install -q --no-deps facenet-pytorch==2.6.0")
     sh(f"{PY} -m pip install -q faker==40.69.0 httpx==0.29.0")  # test-only: case builder and client
@@ -126,13 +123,14 @@ def main() -> None:
     # would be in an image with the models baked in, not downloading.
     t0 = time.time()
     sh(f"{PY} -c 'from src.api.pipeline import pipeline; pipeline._init_document_models(); "
-       f"pipeline._init_face_models()'", env=env)
+       f"pipeline._init_face_models(); pipeline._extractor._get_ocr()._get_engine()'", env=env)
     download_minutes = round((time.time() - t0) / 60, 1)
 
     # 3-4. The server on two cores, and every application over HTTP.
+    pin = ["taskset", "-c", CORES] if shutil.which("taskset") else []  # without it, all cores, and the report says so
     log = open(f"{OUT}/server.log", "w")
     server = subprocess.Popen(
-        ["taskset", "-c", CORES, PY, "-m", "uvicorn", "src.api.server:app", "--host", "127.0.0.1", "--port", "8000"],
+        [*pin, PY, "-m", "uvicorn", "src.api.server:app", "--host", "127.0.0.1", "--port", "8000"],
         cwd=CODE, env=env, stdout=log, stderr=subprocess.STDOUT)
     rss = None
     try:
@@ -145,11 +143,11 @@ def main() -> None:
     served = time.time()
 
     # 5. Spaces against " | ", on the same OCR blocks.
-    sh(f"taskset -c {CORES} {PY} scripts/e2e_ablation.py --cases {CASES} --out {OUT}/ablation.jsonl "
+    sh(f"{' '.join(pin)} {PY} scripts/e2e_ablation.py --cases {CASES} --out {OUT}/ablation.jsonl "
        f"--documents {settings['ablation_docs']}", env=env)
 
     # 6. Report.
-    run = {"mode": MODE, "commit": commit[:7], "cpu": cpu_model(), "cores_used": len(CORES.split(",")),
+    run = {"mode": MODE, "commit": commit[:7], "cpu": cpu_model(), "cores_used": len(CORES.split(",")) if pin else os.cpu_count(),
            "threads_per_library": THREADS, "python": platform.python_version(),
            "server_peak_rss_mb": rss, "install_minutes": round((installed - start) / 60, 1),
            "model_download_minutes": download_minutes,

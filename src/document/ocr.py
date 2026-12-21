@@ -45,19 +45,22 @@ class OCRExtractor:
     >>> print(result["doc_number"])   # "1234 5678 9012"
     """
 
-    def __init__(self, lang: str = "en", use_gpu: bool = False):
+    def __init__(self, lang: str = "en", use_gpu: bool = False, cpu_threads: int = 0):
         self._lang = lang
         self._use_gpu = use_gpu
+        self._cpu_threads = cpu_threads  # 0 = PaddleOCR's default (10)
         self._engine = None  # lazy init
 
     def _get_engine(self):
         if self._engine is None:
             try:
                 from paddleocr import PaddleOCR  # type: ignore
+                extra = {"cpu_threads": self._cpu_threads} if self._cpu_threads and not self._use_gpu else {}
                 self._engine = PaddleOCR(
                     use_textline_orientation=True,
                     lang=self._lang,
                     device='gpu:0' if self._use_gpu else 'cpu',
+                    **extra,
                 )
             except ImportError:
                 raise ImportError(

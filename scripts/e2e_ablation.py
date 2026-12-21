@@ -19,6 +19,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from src.decision.text_check import text_problems  # noqa: E402
 from src.document.extractor_router import get_extractor  # noqa: E402
 from src.training.scoring import score_row  # noqa: E402
 from src.utils.config import config  # noqa: E402
@@ -43,18 +44,26 @@ def main() -> None:
     ocr = extractor._get_ocr()
 
     cases = [json.loads(line) for line in (args.cases / "cases.jsonl").read_text().splitlines() if line.strip()]
-    cards = [(case, kind) for case in cases for kind in ("aadhaar", "pan")][: args.documents]
+    # Take the cases in turn from each kind of application, so every kind is represented.
+    by_kind = {}
+    for case in cases:
+        by_kind.setdefault(case["kind"], []).append(case)
+    turns = [c for group in zip(*by_kind.values()) for c in group]
+    rest = [c for c in cases if c not in turns]
+    cards = [(case, kind) for case in turns + rest for kind in ("aadhaar", "pan")][: args.documents]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w") as f:
         for i, (case, kind) in enumerate(cards, start=1):
             blocks = [text for text, _ in ocr.get_raw_text_blocks(Image.open(args.cases / case["files"][kind]))]
             gold = case["gold"][kind]
             for join in JOINS:
-                res = extractor.extract_text(join.join(blocks))
+                text = join.join(blocks)
+                res = extractor.extract_text(text)
                 pred = {k: v for k, v in res.fields.to_dict().items() if k in FIELDS} if res.json_valid else None
                 row = {"doc": f"{case['id']}_{kind}", "kind": kind, "join": join, "blocks": blocks,
                        "pred": pred, "gold": {k: gold[k] for k in FIELDS}, "score": score_row(pred, gold, FIELDS),
-                       "llm_ms": res.latency_ms, "raw_output": res.raw_output}
+                       "not_in_text": text_problems(pred or {}, text), "llm_ms": res.latency_ms,
+                       "raw_output": res.raw_output}
                 f.write(json.dumps(row) + "\n")
                 f.flush()
             print(f"[{i}/{len(cards)}] {case['id']} {kind}", flush=True)

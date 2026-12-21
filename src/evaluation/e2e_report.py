@@ -21,8 +21,11 @@ from src.decision.id_numbers import doc_kind, normalise_number
 from src.training.scoring import field_correct, wilson
 
 FIELDS = ("name", "dob", "doc_number", "doc_type")
-FRAUD_REASON = {"face_impostor": "FACE_MISMATCH", "name_mismatch": "NAME_MISMATCH",
-                "bad_checksum": "AADHAAR_CHECKSUM_INVALID", "underage": "UNDERAGE_CONFIRMED"}
+# The reasons that stop each kind for the right reason. A broken check digit is caught either
+# by the checksum, when the number is read as printed, or because the number read is not
+# on the card, when the reader changed it.
+FRAUD_REASON = {"face_impostor": ("FACE_MISMATCH",), "name_mismatch": ("NAME_MISMATCH",),
+                "bad_checksum": ("AADHAAR_CHECKSUM_INVALID", "NUMBER_NOT_IN_TEXT"), "underage": ("UNDERAGE_CONFIRMED",)}
 
 
 def rate(k: int, n: int) -> Dict:
@@ -98,7 +101,8 @@ def summarise(cases: List[Dict], responses: List[Dict], cold_start_ms: Optional[
                                        .most_common())
         else:
             entry["not_approved"] = rate(sum(r["verdict"] not in ("APPROVED", "ERROR") for r in group), len(group))
-            entry["expected_reason_found"] = rate(sum(FRAUD_REASON[kind] in r["reasons"] for r in group), len(group))
+            entry["expected_reason_found"] = rate(sum(any(c in r["reasons"] for c in FRAUD_REASON[kind]) for r in group),
+                                                  len(group))
         per_kind[kind] = entry
 
     fields = {}
@@ -145,6 +149,11 @@ def summarise_ablation(rows: List[Dict]) -> Dict:
             "per_field": {f: rate(sum(r["score"]["fields"][f] for r in group), len(group)) for f in FIELDS},
             "llm_ms": spread(r["llm_ms"] for r in group),
         }
+        # The "is it on the card?" check: of the readings it lets through, how many are wrong.
+        passed = [r for r in group if not r.get("not_in_text", [])]
+        out[join]["text_check"] = {"flagged": len(group) - len(passed),
+                                   "wrong_among_passed": rate(sum(not r["score"]["all_fields"] for r in passed),
+                                                              len(passed))}
     return out
 
 
@@ -188,6 +197,10 @@ def markdown(m: Dict, run: Optional[Dict] = None) -> str:
         for join, s in sep.items():
             lines.append(f"| `{join}` | {s['documents']} | {_pct(s['all_four'])} | "
                          + " | ".join(_pct(s["per_field"][f]) for f in FIELDS) + " |")
+        lines += ["", "The check that every value read is printed on the card, applied to the same readings:", "",
+                  "| Joined with | flagged for review | wrong among the rest |", "|---|---|---|"]
+        lines += [f"| `{join}` | {s['text_check']['flagged']} | {_pct(s['text_check']['wrong_among_passed'])} |"
+                  for join, s in sep.items()]
         lines.append("")
     face = m["face"]
     lines += ["## Faces", "", "| Selfie | n | median score | 95th percentile | not detected |", "|---|---|---|---|---|",

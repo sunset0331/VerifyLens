@@ -17,8 +17,9 @@ Inputs: <owner>/verifylens-src (the code, from kaggle/package_code.sh), the LFW
 dataset, and the output of the <owner>/verifylens-qlora kernel (the adapter).
 Everything is written to /kaggle/working/out.
 
-MODE = "smoke" sends one application of each kind (about 25 minutes, mostly
-installing and downloading); MODE = "full" is the real run.
+MODE = "smoke" sends one application of each kind (about 25 minutes); MODE = "full"
+sends 120 and compares separators on 40 cards (about 5.5 hours: on two cores an
+application takes about two minutes with this baseline).
 """
 
 import glob
@@ -31,7 +32,7 @@ import sys
 import tarfile
 import time
 
-MODE = "smoke"  # "smoke" or "full"
+MODE = "full"  # "smoke" or "full"
 
 OUT = "/kaggle/working/out"
 CODE = "/tmp/VerifyLens"
@@ -39,7 +40,7 @@ VENV = "/tmp/venv"
 PY = f"{VENV}/bin/python"
 CASES = "/tmp/e2e"
 CORES, THREADS = "0,1", 2
-SETTINGS = {"smoke": {"size": "smoke", "ablation_docs": 4}, "full": {"size": "full", "ablation_docs": 60}}
+SETTINGS = {"smoke": {"size": "smoke", "ablation_docs": 4}, "full": {"size": "full", "ablation_docs": 40}}
 
 
 WARM = """

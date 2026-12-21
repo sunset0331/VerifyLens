@@ -33,6 +33,9 @@ CATALOGUE: Dict[str, Tuple[Severity, str]] = {
     "DOC_NUMBER_MISSING": (Severity.REVIEW, "The document number could not be read."),
     "DOC_TYPE_UNKNOWN": (Severity.REVIEW, "The document type is missing or not supported."),
     "DOC_NUMBER_REPAIRED": (Severity.INFO, "Look-alike characters in the document number were corrected (e.g. O to 0)."),
+    "NAME_NOT_IN_TEXT": (Severity.REVIEW, "A word of the name read is not in the document's text; the reader may have changed it."),
+    "DOB_NOT_IN_TEXT": (Severity.REVIEW, "The date of birth read is not in the document's text."),
+    "NUMBER_NOT_IN_TEXT": (Severity.REVIEW, "The document number read is not in the document's text; the reader may have changed it."),
     # ID number rules
     "AADHAAR_FORMAT_INVALID": (Severity.REVIEW, "The Aadhaar number is not 12 digits starting with 2-9."),
     "AADHAAR_CHECKSUM_INVALID": (Severity.REVIEW, "The Aadhaar number fails its check digit."),

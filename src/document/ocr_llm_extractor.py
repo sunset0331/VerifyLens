@@ -167,6 +167,7 @@ class OCRLLMExtractor(DocumentExtractor):
             return self._failed("OCR produced no text", ocr_ms)
         result = self.extract_text(raw_text)
         result.ocr_latency_ms = ocr_ms
+        result.ocr_text = raw_text
         return result
 
     def extract_text(self, raw_text: str) -> ExtractionResult:

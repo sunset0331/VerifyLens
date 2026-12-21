@@ -132,7 +132,8 @@ class VerificationPipeline:
         second = await loop.run_in_executor(None, self._read_document, second_id_image) if second_id_image else None
         face = await face_task
 
-        documents = [{**d["fields"], "detected_type": d["detected_type"]} for d in (first, second) if d]
+        documents = [{**d["fields"], "detected_type": d["detected_type"], "ocr_text": d["extraction"].ocr_text}
+                     for d in (first, second) if d]
         detected = face.get("error") is None
         face_score = face.get("score") if detected else None
         t0 = time.perf_counter()

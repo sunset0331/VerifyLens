@@ -21,6 +21,7 @@ from src.decision.dates import age_on, parse_dob
 from src.decision.id_numbers import doc_kind, number_problem, repair_number
 from src.decision.name_match import name_similarity
 from src.decision.reasons import Reason, Severity, reason
+from src.decision.text_check import text_problems
 
 APPROVED, REVIEW, REJECTED = "APPROVED", "MANUAL_REVIEW", "REJECTED"
 
@@ -29,7 +30,7 @@ APPROVED, REVIEW, REJECTED = "APPROVED", "MANUAL_REVIEW", "REJECTED"
 class Policy:
     """Decision thresholds. Change `version` whenever a value changes: it is logged with every decision."""
 
-    version: str = "2026-12-16"
+    version: str = "2026-12-21"
     min_age: int = 18
     max_age: int = 120
     # From scripts/evaluate_name_matching.py (results/decision/name_matching.md).
@@ -85,6 +86,10 @@ def _check_document(doc: Mapping[str, Optional[str]], source: str, policy: Polic
         elif repaired:
             found.append(reason("DOC_NUMBER_REPAIRED", source))
 
+    # What was read must be printed on the document (only when its OCR text is known).
+    if doc.get("ocr_text") is not None:
+        found += [reason(code, source) for code in text_problems(doc, doc["ocr_text"])]
+
     dob, minor = None, False
     if not doc.get("dob"):
         found.append(reason("DOB_MISSING", source))
@@ -107,7 +112,8 @@ def decide(
     """Decide on one applicant from one or two documents and the face comparison.
 
     Each document is a mapping with name, dob, doc_number, doc_type and gender, plus
-    optionally detected_type (the image classifier's label, used if doc_type is missing).
+    optionally detected_type (the image classifier's label, used if doc_type is missing)
+    and ocr_text (the text the fields were read from, to check they are on the document).
     """
     if not 1 <= len(documents) <= 2:
         raise ValueError("one or two documents are required")

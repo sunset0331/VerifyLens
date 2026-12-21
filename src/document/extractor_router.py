@@ -9,6 +9,10 @@ Supported modes
   "ocr_llm"  →  OCRLLMExtractor  (Approach 1: image → OCR → text LLM → JSON)
   "vlm"      →  VLMExtractor     (Approach 2: image → VLM → JSON)
   "hybrid"   →  HybridExtractor  (Approach 3: VLM doc_type + OCR+LoRA text)
+  "ocr_llm_hf" → HFOCRLLMExtractor (Approach 1 on PyTorch/Transformers with a PEFT
+                 adapter: Linux, Docker, CUDA)
+
+"ocr_llm", "vlm" and "hybrid" use Apple MLX and run only on Apple Silicon.
 
 Usage
 -----
@@ -26,7 +30,7 @@ from typing import Optional
 
 from src.document.base_extractor import DocumentExtractor
 
-SUPPORTED_MODES = ("ocr_llm", "vlm", "hybrid")
+SUPPORTED_MODES = ("ocr_llm", "vlm", "hybrid", "ocr_llm_hf")
 
 
 def get_extractor(
@@ -39,6 +43,8 @@ def get_extractor(
     ocr_llm_model: Optional[str] = None,
     ocr_llm_adapter_path: Optional[str] = None,
     ocr_llm_max_tokens: int = 128,
+    hf_model: Optional[str] = None,
+    hf_adapter: Optional[str] = None,
 ) -> DocumentExtractor:
     """
     Instantiate and return the extractor for the requested mode.
@@ -66,6 +72,12 @@ def get_extractor(
         If mode is not one of the supported strings.
     """
     mode = mode.strip().lower()
+
+    if mode == "ocr_llm_hf":
+        from src.document.hf_ocr_llm_extractor import _DEFAULT_HF_MODEL, HFOCRLLMExtractor
+
+        return HFOCRLLMExtractor(model_path=hf_model or _DEFAULT_HF_MODEL, adapter_path=hf_adapter,
+                                 max_tokens=ocr_llm_max_tokens)
 
     if mode == "vlm":
         from src.document.vlm.vlm_extractor import VLMExtractor, _DEFAULT_VLM_MODEL

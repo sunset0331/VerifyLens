@@ -15,6 +15,7 @@ Usage:
 import argparse
 import json
 import random
+import sys
 import uuid
 from pathlib import Path
 from typing import Dict, List, Tuple, Any
@@ -22,7 +23,12 @@ from typing import Dict, List, Tuple, Any
 from PIL import Image, ImageDraw, ImageFont
 from faker import Faker
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.decision import id_numbers  # noqa: E402
+
 fake = Faker("en_IN")
+Faker.seed(42)  # Faker keeps its own generator; seeding `random` alone leaves names unseeded
 random.seed(42)
 
 # ── Document templates ──────────────────────────────────────────────────────
@@ -45,30 +51,14 @@ QA_TEMPLATES: Dict[str, List[Tuple[str, str]]] = {
 }
 
 
-def _make_aadhaar_number() -> str:
-    return " ".join(str(random.randint(1000, 9999)) for _ in range(3))
+def make_doc_number(doc_type: str, name: str) -> str:
+    """A synthetic number that satisfies its document's published format and check digit."""
+    if doc_type == "aadhaar":
+        return id_numbers.make_aadhaar(random)
+    if doc_type == "pan":
+        return id_numbers.make_pan(random, name.split()[-1])
+    return id_numbers.make_passport(random)
 
-
-def _make_pan_number() -> str:
-    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    return (
-        "".join(random.choices(letters, k=5))
-        + "".join(random.choices("0123456789", k=4))
-        + random.choice(letters)
-    )
-
-
-def _make_passport_number() -> str:
-    return random.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ") + str(
-        random.randint(1000000, 9999999)
-    )
-
-
-DOC_NUMBER_FN = {
-    "aadhaar": _make_aadhaar_number,
-    "pan": _make_pan_number,
-    "passport": _make_passport_number,
-}
 
 DOC_LABELS = {
     "aadhaar": "Aadhaar Card",
@@ -122,7 +112,7 @@ def generate_sample(doc_type: str) -> Dict:
     """Generate one (image, QA pairs) sample."""
     name = fake.name()
     dob = fake.date_of_birth(minimum_age=18, maximum_age=70).strftime("%d/%m/%Y")
-    doc_number = DOC_NUMBER_FN[doc_type]()
+    doc_number = make_doc_number(doc_type, name)
 
     image = render_id_card(doc_type, name, dob, doc_number)
 
@@ -156,7 +146,7 @@ def main(num_samples: int, output_dir: Path, split: str):
     else:
         random.seed(42)
 
-    doc_types = list(DOC_NUMBER_FN.keys())
+    doc_types = list(DOC_LABELS)
     records = []
 
     for i in range(num_samples):

@@ -3,6 +3,8 @@ utils/config.py — Central config loader for VerifyLens.
 Reads configs/training_config.yaml and exposes typed config objects.
 """
 
+import os
+
 import yaml
 from pathlib import Path
 from dataclasses import dataclass, field
@@ -62,13 +64,17 @@ class ExtractionConfig:
     ocr_llm_adapter_path: str = "checkpoints/verifylens-adapter"
     ocr_llm_max_tokens: int = 128
 
+    # ── OCR + LLM on PyTorch (mode "ocr_llm_hf": Linux, Docker, CUDA) ────────
+    hf_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    hf_adapter: str = ""  # PEFT adapter folder or Hub repo id; empty = base model
+
 
 @dataclass
 class APIConfig:
     host: str = "0.0.0.0"
     port: int = 8000
     max_image_size_mb: int = 10
-    confidence_threshold: float = 0.70
+    audit_log: str = "logs/decisions.jsonl"  # decision log without personal data; empty turns it off
 
 
 @dataclass
@@ -105,6 +111,14 @@ def load_config(path: Path = CONFIG_PATH) -> AppConfig:
         cfg.api = APIConfig(**_filter(APIConfig, raw["api"]))
     if "extraction" in raw:
         cfg.extraction = ExtractionConfig(**_filter(ExtractionConfig, raw["extraction"]))
+
+    # Environment overrides, so a container can be configured without editing files.
+    env = {"VERIFYLENS_EXTRACTION_MODE": "mode", "VERIFYLENS_HF_MODEL": "hf_model", "VERIFYLENS_HF_ADAPTER": "hf_adapter"}
+    for var, attr in env.items():
+        if os.environ.get(var) is not None:
+            setattr(cfg.extraction, attr, os.environ[var])
+    if os.environ.get("VERIFYLENS_AUDIT_LOG") is not None:
+        cfg.api.audit_log = os.environ["VERIFYLENS_AUDIT_LOG"]
 
     return cfg
 

@@ -98,3 +98,12 @@ def test_schema_prompt_never_reaches_training_rows(tmp_path):
     ds.build_dataset(tmp_path, seed=3, **SMALL)
     for row in _read(tmp_path / "train.jsonl"):
         assert row["messages"][0]["content"] == ds.SYSTEM_PROMPT
+
+
+def test_document_numbers_satisfy_the_decision_rules(tmp_path):
+    from src.decision.id_numbers import doc_kind, normalise_number, number_problem
+
+    ds.build_dataset(tmp_path, seed=13, **SMALL)
+    for row in _read(tmp_path / "test_unseen.jsonl"):
+        gold = row["gold"]
+        assert number_problem(doc_kind(gold["doc_type"]), normalise_number(gold["doc_number"]), gold["name"]) is None

@@ -44,6 +44,11 @@ _EXTRACTION_QUESTION = "Extract all key fields from this document as JSON."
 _DEFAULT_MODEL = "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
 _DEFAULT_ADAPTER = "checkpoints/verifylens-adapter"
 
+# The fine-tuned model was trained on OCR text whose pieces are separated by " | "
+# (src/training/dataset.py, OCR_TEMPLATES). The OCR blocks are joined the same way
+# here, so the model sees text in the form it was trained on.
+BLOCK_SEPARATOR = " | "
+
 
 class OCRLLMExtractor(DocumentExtractor):
     """
@@ -117,8 +122,12 @@ class OCRLLMExtractor(DocumentExtractor):
 
     def _get_ocr(self) -> OCRExtractor:
         if self._ocr is None:
-            self._ocr = OCRExtractor()
+            self._ocr = OCRExtractor(cpu_threads=config.runtime.cpu_threads)
         return self._ocr
+
+    def read_text(self, image: Image.Image) -> str:
+        """OCR the image and join its text blocks the way the training text was joined."""
+        return BLOCK_SEPARATOR.join(text for text, _ in self._get_ocr().get_raw_text_blocks(image))
 
     # ── DocumentExtractor interface ──────────────────────────────────────────
 
@@ -131,39 +140,37 @@ class OCRLLMExtractor(DocumentExtractor):
         suffix = f"+adapter" if self._using_adapter else "+base_only"
         return f"{self._model_path}{suffix}"
 
+    def _failed(self, error: str, ocr_ms: Optional[float] = None) -> ExtractionResult:
+        return ExtractionResult(
+            fields=DocumentFields(),
+            extraction_mode=self._EXTRACTION_MODE,
+            model=self.model_name,
+            base_model=self._model_path,
+            adapter_loaded=self._using_adapter,
+            json_valid=False,
+            extractor_fallback=not self._using_adapter,
+            ocr_latency_ms=ocr_ms,
+            error=error,
+        )
+
     def extract(self, image: Image.Image) -> ExtractionResult:
         """
         Full Approach 1 pipeline: image → OCR → text LLM → DocumentFields.
         """
-        # ── Step 1: OCR ──────────────────────────────────────────────────────
+        t0 = time.perf_counter()
         try:
-            ocr_result = self._get_ocr().extract(image)
-            raw_text = ocr_result.get("raw_text", "")
+            raw_text = self.read_text(image)
         except Exception as e:
-            return ExtractionResult(
-                fields=DocumentFields(),
-                extraction_mode=self._EXTRACTION_MODE,
-                model=self.model_name,
-                base_model=self._model_path,
-                adapter_loaded=self._using_adapter,
-                json_valid=False,
-                extractor_fallback=not self._using_adapter,
-                error=f"OCR failed: {e}",
-            )
-
+            return self._failed(f"OCR failed: {e}")
+        ocr_ms = round((time.perf_counter() - t0) * 1000, 1)
         if not raw_text.strip():
-            return ExtractionResult(
-                fields=DocumentFields(),
-                extraction_mode=self._EXTRACTION_MODE,
-                model=self.model_name,
-                base_model=self._model_path,
-                adapter_loaded=self._using_adapter,
-                json_valid=False,
-                extractor_fallback=not self._using_adapter,
-                error="OCR produced no text",
-            )
+            return self._failed("OCR produced no text", ocr_ms)
+        result = self.extract_text(raw_text)
+        result.ocr_latency_ms = ocr_ms
+        return result
 
-        # ── Step 2: Build prompt ──────────────────────────────────────────────
+    def extract_text(self, raw_text: str) -> ExtractionResult:
+        """The language-model step alone: OCR text → DocumentFields."""
         messages = [
             {"role": "system", "content": _SYSTEM_PROMPT},
             {
@@ -177,24 +184,13 @@ class OCRLLMExtractor(DocumentExtractor):
             messages, tokenize=False, add_generation_prompt=True
         )
 
-        # ── Step 3: Generate ──────────────────────────────────────────────────
         t0 = time.perf_counter()
         try:
             raw_output = self._generate(prompt)
         except Exception as e:
-            return ExtractionResult(
-                fields=DocumentFields(),
-                extraction_mode=self._EXTRACTION_MODE,
-                model=self.model_name,
-                base_model=self._model_path,
-                adapter_loaded=self._using_adapter,
-                json_valid=False,
-                extractor_fallback=not self._using_adapter,
-                error=f"LLM generation failed: {e}",
-            )
+            return self._failed(f"LLM generation failed: {e}")
         latency_ms = (time.perf_counter() - t0) * 1000
 
-        # ── Step 4: Parse + validate ──────────────────────────────────────────
         parsed, json_valid, parse_error = _parse_json(raw_output)
         fields = _validate_fields(parsed)
 

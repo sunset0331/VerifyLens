@@ -86,6 +86,9 @@ class ExtractionResult(BaseModel):
     latency_ms: Optional[float] = Field(
         None, description="Inference latency in milliseconds (model only, not load time)"
     )
+    ocr_latency_ms: Optional[float] = Field(
+        None, description="OCR time in milliseconds, for extractors that run OCR first"
+    )
     parse_error: Optional[str] = Field(
         None, description="JSON parse error message if json_valid is False"
     )

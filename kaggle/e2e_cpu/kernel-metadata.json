@@ -1,0 +1,15 @@
+{
+  "id": "firefox0331/verifylens-e2e-cpu",
+  "title": "verifylens e2e cpu",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["firefox0331/verifylens-src", "jessicali9530/lfw-dataset"],
+  "competition_sources": [],
+  "kernel_sources": ["firefox0331/verifylens-qlora"],
+  "model_sources": []
+}

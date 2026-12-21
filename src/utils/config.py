@@ -83,6 +83,10 @@ class RuntimeConfig:
     # sized for a whole machine (PaddleOCR asks for 10): on a 2-core container that
     # oversubscribes the CPU. Set it to the cores the server actually has.
     cpu_threads: int = 0
+    # PaddleOCR's oneDNN (MKL-DNN) CPU path. Off by default: with paddlepaddle 3.3 it fails
+    # on the PP-OCRv6 detection model ("ConvertPirAttribute2RuntimeAttribute not support",
+    # https://github.com/PaddlePaddle/Paddle/issues/77340), so every document fails OCR.
+    ocr_mkldnn: bool = False
 
 
 @dataclass
@@ -130,6 +134,8 @@ def load_config(path: Path = CONFIG_PATH) -> AppConfig:
         cfg.api.audit_log = os.environ["VERIFYLENS_AUDIT_LOG"]
     if os.environ.get("VERIFYLENS_CPU_THREADS"):
         cfg.runtime.cpu_threads = int(os.environ["VERIFYLENS_CPU_THREADS"])
+    if os.environ.get("VERIFYLENS_OCR_MKLDNN"):
+        cfg.runtime.ocr_mkldnn = os.environ["VERIFYLENS_OCR_MKLDNN"].strip().lower() in ("1", "true", "yes")
 
     return cfg
 

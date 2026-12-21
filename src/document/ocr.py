@@ -45,17 +45,20 @@ class OCRExtractor:
     >>> print(result["doc_number"])   # "1234 5678 9012"
     """
 
-    def __init__(self, lang: str = "en", use_gpu: bool = False, cpu_threads: int = 0):
+    def __init__(self, lang: str = "en", use_gpu: bool = False, cpu_threads: int = 0, mkldnn: bool = False):
         self._lang = lang
         self._use_gpu = use_gpu
         self._cpu_threads = cpu_threads  # 0 = PaddleOCR's default (10)
+        self._mkldnn = mkldnn  # oneDNN on CPU; see RuntimeConfig.ocr_mkldnn for why it is off
         self._engine = None  # lazy init
 
     def _get_engine(self):
         if self._engine is None:
             try:
                 from paddleocr import PaddleOCR  # type: ignore
-                extra = {"cpu_threads": self._cpu_threads} if self._cpu_threads and not self._use_gpu else {}
+                extra = {} if self._use_gpu else {"enable_mkldnn": self._mkldnn}
+                if self._cpu_threads and not self._use_gpu:
+                    extra["cpu_threads"] = self._cpu_threads
                 self._engine = PaddleOCR(
                     use_textline_orientation=True,
                     lang=self._lang,

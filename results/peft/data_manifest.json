@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "train_noise": 0.04,
+  "noise_levels": [
+    0.0,
+    0.04,
+    0.08,
+    0.12
+  ],
+  "name_pool_sizes": {
+    "train": {
+      "male": 208,
+      "female": 218,
+      "last": 430
+    },
+    "heldout": {
+      "male": 52,
+      "female": 55,
+      "last": 108
+    }
+  },
+  "rows": {
+    "train": 4000,
+    "valid": 200,
+    "test_seen": 300,
+    "test_unseen": 400,
+    "test_noise_00": 300,
+    "test_noise_04": 300,
+    "test_noise_08": 300,
+    "test_noise_12": 300
+  }
+}

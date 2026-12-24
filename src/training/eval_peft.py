@@ -1,12 +1,18 @@
 """
 src/training/eval_peft.py
 -------------------------
-Evaluates the base model and the LoRA fine-tuned model on the extraction splits
-built by src/training/dataset.py, with identical prompts and greedy decoding.
+Evaluates up to three systems on the extraction splits built by
+src/training/dataset.py, with greedy decoding:
+
+  base         the base model with the training prompt
+  base_schema  the base model with a prompt that names the exact output keys and
+               formats (dataset.SCHEMA_SYSTEM_PROMPT): the fair baseline, since the
+               training prompt never tells the base model which keys to use
+  lora         the fine-tuned model with the training prompt
 
 The base model is loaded once in 4-bit (the same quantisation used in training).
-With --adapter, the LoRA adapter is attached and the base system is scored with
-the adapter disabled, so both systems share the exact same weights underneath.
+With --adapter, the LoRA adapter is attached and the base systems are scored with
+the adapter disabled, so every system shares the exact same weights underneath.
 
 Writes to --out:
   predictions/<system>_<split>.jsonl   every prompt id, raw output, parsed JSON, gold, score
@@ -28,6 +34,8 @@ from typing import Dict, List
 
 import torch
 
+from src.training.dataset import with_schema_prompt
+from src.training.hardware import native_bf16
 from src.training.scoring import markdown_report, parse_json_output, score_row, summarise
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
@@ -64,6 +72,10 @@ def main() -> None:
     parser.add_argument("--adapter", type=Path, default=None)
     parser.add_argument("--data-dir", type=Path, default=Path("data/v2"))
     parser.add_argument("--splits", nargs="+", default=DEFAULT_SPLITS)
+    parser.add_argument(
+        "--systems", nargs="+", choices=["base", "base_schema", "lora"], default=None,
+        help="Default: base and base_schema, plus lora when --adapter is given.",
+    )
     parser.add_argument("--limit", type=int, default=0, help="Rows per split (0 = all).")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--max-new-tokens", type=int, default=128)
@@ -74,7 +86,7 @@ def main() -> None:
 
     if not torch.cuda.is_available():
         raise SystemExit("A CUDA GPU is required (4-bit loading uses bitsandbytes).")
-    compute_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    compute_dtype = torch.bfloat16 if native_bf16() else torch.float16
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     if tokenizer.pad_token_id is None:
@@ -90,12 +102,13 @@ def main() -> None:
     model = AutoModelForCausalLM.from_pretrained(
         args.model, quantization_config=bnb, device_map={"": 0}, dtype=compute_dtype
     )
-    systems = ["base"]
+    systems = args.systems or ["base", "base_schema"] + (["lora"] if args.adapter is not None else [])
+    if "lora" in systems and args.adapter is None:
+        raise SystemExit("--systems lora needs --adapter.")
     if args.adapter is not None:
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, str(args.adapter))
-        systems.append("lora")
     model.eval()
 
     (args.out / "predictions").mkdir(parents=True, exist_ok=True)
@@ -109,12 +122,13 @@ def main() -> None:
         rows = read_jsonl(path)
         if args.limit:
             rows = rows[: args.limit]
-        prompts = [
-            tokenizer.apply_chat_template(r["messages"][:-1], tokenize=False, add_generation_prompt=True)
-            for r in rows
-        ]
         for system in systems:
-            ctx = model.disable_adapter() if (system == "base" and "lora" in systems) else contextlib.nullcontext()
+            convs = [r["messages"][:-1] for r in rows]
+            if system == "base_schema":
+                convs = [with_schema_prompt(c) for c in convs]
+            prompts = [tokenizer.apply_chat_template(c, tokenize=False, add_generation_prompt=True) for c in convs]
+            adapter_off = system != "lora" and args.adapter is not None
+            ctx = model.disable_adapter() if adapter_off else contextlib.nullcontext()
             with ctx:
                 raw, ms_per_doc = generate(model, tokenizer, prompts, args.batch_size, args.max_new_tokens)
             scored = []
@@ -135,7 +149,7 @@ def main() -> None:
             summary["ms_per_doc"] = round(ms_per_doc, 1)
             metrics[system][split] = summary
             print(
-                f"{system:<5} {split:<14} n={summary['n']:<4} "
+                f"{system:<11} {split:<14} n={summary['n']:<4} "
                 f"all-fields {summary['all_fields_exact']['rate']}  valid-json {summary['valid_json']['rate']}  "
                 f"{summary['ms_per_doc']} ms/doc"
             )

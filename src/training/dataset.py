@@ -61,6 +61,23 @@ DOC_TYPES = {
     "driving_license": "Driving License",
 }
 
+# ── Evaluation-only baseline (never used in training) ──
+# The training prompt does not name the output keys: the fine-tuned model learns them. A base model given the same
+# prompt invents its own keys ("dateOfBirth", "aadharNumber"), which no scorer accepts. To test whether fine-tuning
+# beats simply telling the base model the schema, the evaluation also runs it with this prompt.
+SCHEMA_SYSTEM_PROMPT = (
+    SYSTEM_PROMPT
+    + ' Return exactly these keys: "name" (the full name as printed), "dob" (date of birth as DD/MM/YYYY), '
+    '"doc_number" (the document number as printed) and "doc_type" (one of '
+    + ", ".join(f'"{v}"' for v in DOC_TYPES.values())
+    + ")."
+)
+
+
+def with_schema_prompt(messages: List[Dict]) -> List[Dict]:
+    """The same conversation with the system prompt replaced by SCHEMA_SYSTEM_PROMPT."""
+    return [{"role": "system", "content": SCHEMA_SYSTEM_PROMPT}] + [m for m in messages if m["role"] != "system"]
+
 GENDER_OPTIONS = ["Male", "Female", "Other"]
 
 OCR_TEMPLATES = {

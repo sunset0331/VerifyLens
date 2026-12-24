@@ -1,0 +1,55 @@
+{
+  "args": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "data_dir": "/tmp/VerifyLens/data/v2",
+    "output_dir": "/kaggle/working/out/train",
+    "epochs": 2.0,
+    "max_steps": -1,
+    "lr": 0.0002,
+    "warmup_frac": 0.03,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "max_len": 512,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "max_valid": 200,
+    "seed": 42
+  },
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "compute_dtype": "torch.bfloat16",
+  "optimizer_steps": 500,
+  "warmup_steps": 15,
+  "trainable_params": 18464768,
+  "total_params": 907081216,
+  "train_rows": 4000,
+  "valid_rows": 200,
+  "skipped_rows": {
+    "train": 0,
+    "valid": 0
+  },
+  "runtime_seconds": 11946.3,
+  "final_eval": {
+    "eval_loss": 0.08194068819284439,
+    "eval_runtime": 96.4809,
+    "eval_samples_per_second": 2.073,
+    "eval_steps_per_second": 0.135,
+    "epoch": 2.0
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.15.0",
+    "cuda_device": "Tesla T4"
+  }
+}

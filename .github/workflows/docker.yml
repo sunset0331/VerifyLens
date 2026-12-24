@@ -1,0 +1,32 @@
+name: docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: [Dockerfile, .dockerignore, requirements-docker.txt, "src/**", "configs/**", .github/workflows/docker.yml]
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t verifylens:ci .
+      - name: Every model library imports inside the image
+        run: >
+          docker run --rm verifylens:ci python -c
+          "import torch, torchvision, transformers, peft, open_clip, facenet_pytorch, paddleocr, fastapi;
+          print('torch', torch.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__)"
+      - name: The API starts and answers /health
+        run: |
+          docker run -d --name api -p 8000:8000 verifylens:ci
+          for i in $(seq 1 30); do curl -fs http://localhost:8000/health && exit 0; sleep 2; done
+          docker logs api; exit 1
+      - name: A bad upload gets a 400, not a crash
+        run: |
+          printf 'not an image' > bad.txt
+          code=$(curl -s -o /dev/null -w '%{http_code}' -F id_image=@bad.txt -F selfie_image=@bad.txt http://localhost:8000/verify)
+          test "$code" = "400"
+      - name: Image size
+        run: docker image ls verifylens:ci

@@ -109,33 +109,56 @@ Reproduce: `python scripts/evaluate_decisions.py` and `python scripts/evaluate_n
 
 ## Training & Fine-Tuning Approach
 
-The language model was fine-tuned to act as a resilient OCR text parser using LoRA fine-tuning on a 4-bit quantized Qwen2.5-1.5B model using MLX.
+The OCR-LLM extractor is Qwen2.5-1.5B-Instruct fine-tuned with LoRA to turn noisy OCR text into a fixed JSON record.
 
-- **Base Model**: `mlx-community/Qwen2.5-1.5B-Instruct-4bit`
-- **Methodology**: Low-Rank Adaptation (LoRA) targeting the last 8 transformer layers over 600 iterations.
-- **Optimization Techniques**: 4-bit quantization, LoRA, and native MLX inference allows the entire generative extraction pipeline to run highly efficiently on local Apple Silicon unified memory without requiring massive VRAM footprint.
+- **GPU pipeline (the reported results):** QLoRA with Hugging Face PEFT and bitsandbytes (4-bit NF4, double quantisation). LoRA rank 16, alpha 32, dropout 0.05 on all seven attention and MLP projections (18.5M trainable parameters). 2 epochs over 4,000 rows: 500 optimizer steps at batch 8 × accumulation 2, learning rate 2e-4. The loss covers only the answer tokens. It runs on a free Kaggle T4 from a packaged commit ([`kaggle/`](kaggle/)), and every result records the commit that produced it.
+- **Apple Silicon:** `src/training/train.py` trains with MLX for local inference on a Mac.
 
 ### Synthetic Data Generation
-Due to the highly sensitive nature of PII (Personally Identifiable Information) on identity documents, the entire fine-tuning dataset was generated synthetically using the Python `Faker` library configured for the `en_IN` locale to mimic Aadhaar, PAN, and Indian Passports.
+Due to the highly sensitive nature of PII (Personally Identifiable Information) on identity documents, the entire dataset is generated synthetically with the Python `Faker` library (`en_IN` locale) to mimic Aadhaar, PAN, passports and driving licences. `python -m src.training.dataset` builds every split from one seed. Training and test names come from disjoint pools, so the held-out splits measure names the model has never seen.
 
 ### OCR Noise Augmentation
-To bridge the domain gap between pristine synthetic text and real-world mobile scans, we implemented an OCR degradation pipeline. This pipeline injects a 4% character-level noise probability, swapping visually similar characters (e.g., `0` vs `O`, `8` vs `B`) and arbitrarily dropping or adding whitespace to mimic poor alignment and bounding-box overlap.
+To bridge the gap between pristine synthetic text and real mobile scans, an OCR degradation step injects character-level noise: visually similar characters are swapped (e.g., `0` vs `O`, `8` vs `B`) and whitespace is dropped or added. Training uses 4% noise with one document in five left clean; the noise splits test 0%, 4%, 8% and 12%.
 
 ## Evaluation Methodology & Results
 
-The fine-tuned model was evaluated on a held-out dataset of 50 synthetic validation samples subjected to the same simulated OCR noise. The primary metric was exact-match accuracy against the ground-truth JSON fields.
+Full run: commit `20f5de9`, Kaggle T4, 1,900 test documents in six splits, greedy decoding. A document counts as correct when all four fields (name, date of birth, document number, document type) match exactly after normalising case, spacing and date separators. Brackets are Wilson 95% intervals. Three systems share the same 4-bit weights:
 
-| Metric / Field | Base Model (Qwen2.5) | Fine-Tuned (LoRA) | Improvement |
-|----------------|----------------------|-------------------|-------------|
-| **Overall Exact Match** | 26.0% | **80.0%** | +54.0 percentage points |
-| **Valid JSON Rate**| 100.0% | **100.0%** | 0.0% |
-| **Doc Type** | 0.0% | **100.0%** | +100.0% |
-| **Doc Number** | 0.0% | **80.0%** | +80.0% |
-| **DOB** | 57.9% | **89.5%** | +31.6% |
-| **Name** | 78.6% | **85.7%** | +7.1% |
-| **Gender** | 50.0% | 50.0% | 0.0% |
+- **base**: the base model with the training prompt;
+- **base + schema prompt**: the base model told the four keys, the date format and the allowed document types. This is the fair baseline: the training prompt never names the keys, so the plain base model invents its own (`dateOfBirth`, `aadharNumber`) and scores 0%;
+- **fine-tuned**: the LoRA adapter with the training prompt.
 
-> *Conclusion: The fine-tuned adapter achieved **80% exact-match accuracy on 50 synthetic validation samples**, demonstrating a massive +54.0 percentage points improvement in handling OCR noise compared to the base model.*
+**All four fields correct**
+
+| Test split | Documents | base | base + schema prompt | fine-tuned |
+|---|---|---|---|---|
+| Training-pool names, 4% noise (1 in 5 clean) | 300 | 0.0% | 33.3% [28.2–38.9] | **68.7%** [63.2–73.7] |
+| Held-out names, 4% noise (1 in 5 clean) | 400 | 0.0% | 32.8% [28.3–37.5] | **65.8%** [61.0–70.2] |
+| Held-out names, clean text | 300 | 0.0% | 62.0% [56.4–67.3] | **91.3%** [87.6–94.0] |
+| Held-out names, 4% noise on every document | 300 | 0.0% | 23.7% [19.2–28.8] | **51.3%** [45.7–56.9] |
+| Held-out names, 8% noise | 300 | 0.0% | 11.7% [8.5–15.8] | **34.0%** [28.9–39.5] |
+| Held-out names, 12% noise | 300 | 0.0% | 4.3% [2.5–7.3] | **15.0%** [11.4–19.5] |
+
+**Per field, held-out names (400 documents)**
+
+| Field | base + schema prompt | fine-tuned |
+|---|---|---|
+| Name | 74.8% [70.3–78.8] | 79.8% [75.5–83.4] |
+| Date of birth | 86.5% [82.8–89.5] | 92.5% [89.5–94.7] |
+| Document number | 66.8% [62.0–71.2] | 84.0% [80.1–87.3] |
+| Document type | 64.2% [59.4–68.8] | 100.0% [99.1–100.0] |
+| Valid JSON | 100.0% | 100.0% |
+
+What this shows:
+- **Fine-tuning doubles full-document accuracy** over the schema-prompted base model on held-out names (65.8% against 32.8%; the intervals do not overlap). The largest gains are document type and document number.
+- **No sign of memorised names:** held-out names score 65.8% against 68.7% for training-pool names, and the intervals overlap.
+- **Noise is the limit.** Accuracy falls from 91% on clean text to 15% at 12% noise. Exact match is strict: about half the wrong fields are within one character of the truth.
+
+**Failure mode: confident rewriting.** On clean text the fine-tuned model gets 22 of 300 names wrong, and each one is a rare spelling replaced by a common one: Chad → Chadda, Bath → Batra, Chaudry → Chaudhry, Faraj → Faraz. It also inserts a digit into 4 PAN numbers (KQUAL1562S → KQUAL15628S). For KYC this is the dangerous kind of error, because the output is a different, valid-looking identity.
+
+**A cheap guard (exploratory).** Sending a document to review whenever an extracted name word, document number or date of birth does not appear in its OCR text catches all 26 wrong documents on clean text, without flagging a correct one. On held-out names with 4% noise, it accepts 53% of documents automatically, and 3.8% of those are wrong; with no guard, 34% of all documents are wrong. The rule has no tuned thresholds, but it was chosen after reading these errors, so these numbers are exploratory. Details: [`results/peft/error_analysis.md`](results/peft/error_analysis.md), reproduced by `scripts/analyse_extraction_errors.py`.
+
+All metrics, the training log and the run settings are in [`results/peft/`](results/peft/). An earlier README figure (80% on 50 samples) came from a small, differently built sample and is superseded by this run.
 
 ## Example OCR → JSON Flow
 
@@ -186,15 +209,22 @@ Tests that load real model weights are marked `integration` and are skipped by d
 
 ## Usage Instructions
 
-### Running Training
-To fine-tune the LoRA adapter locally using MLX:
+### Running Training and Evaluation
+On a CUDA GPU (the reported results):
+```bash
+python -m src.training.dataset --output data/v2
+python -m src.training.train_peft --data-dir data/v2 --output-dir outputs/train
+python -m src.training.eval_peft --data-dir data/v2 --adapter outputs/train/adapter --out outputs/eval
+```
+On a free Kaggle T4, package the committed code and push the runner (see [`kaggle/package_code.sh`](kaggle/package_code.sh)):
+```bash
+KAGGLE_OWNER=<your-kaggle-username> kaggle/package_code.sh
+kaggle datasets create -p dist/verifylens-src
+kaggle kernels push -p kaggle/train_eval --accelerator NvidiaTeslaT4
+```
+On Apple Silicon with MLX:
 ```bash
 python -m src.training.train --iters 600 --batch-size 4
-```
-
-### Running Evaluation
-To generate metrics against the validation set:
-```bash
 python -m src.training.evaluate
 ```
 
@@ -237,9 +267,9 @@ VerifyLens/
 ## Limitations
 
 - **Synthetic Validation:** The current validation dataset is entirely synthetic. Real-world physical documents possess distinct photometric distortions (glare, holograms) that this dataset may not perfectly capture.
-- **Small Evaluation Sample:** The current reported evaluation leverages only 50 validation samples.
+- **Name rewriting:** the fine-tuned model sometimes replaces a rare surname with a common one, even on clean text (see Evaluation). Route outputs that do not appear in the OCR text to review.
 - **OCR Distribution Shift:** Real-world OCR error distributions may differ from the programmatic 4% character-swap noise applied during training.
-- **Field Performance Variation:** Model performance is not uniform across all fields. For instance, the `gender` extraction showed no improvement in the current evaluation split.
+- **Field Performance Variation:** Model performance is not uniform across fields: on held-out names, names are the weakest (79.8%) and document type the strongest (100%).
 - **Face Verification Baseline:** The facial verification backend currently uses MTCNN + InceptionResnetV1, which is effective but serves as a baseline compared to modern ArcFace/RetinaFace architectures.
 - **Decision Thresholds:** The face thresholds are provisional until face matching is evaluated on real pairs. ID numbers are checked for form, not looked up in any registry.
 - **Platform Constraints:** This repository is heavily optimized for Apple Silicon (macOS) via MLX and currently assumes it as the intended local inference environment.

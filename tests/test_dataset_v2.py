@@ -75,3 +75,12 @@ def test_training_prompt_matches_inference_prompt():
 
     assert ds.SYSTEM_PROMPT == ex._SYSTEM_PROMPT
     assert ds.EXTRACTION_QUESTION == ex._EXTRACTION_QUESTION
+
+
+def test_document_numbers_satisfy_the_decision_rules(tmp_path):
+    from src.decision.id_numbers import doc_kind, normalise_number, number_problem
+
+    ds.build_dataset(tmp_path, seed=13, **SMALL)
+    for row in _read(tmp_path / "test_unseen.jsonl"):
+        gold = row["gold"]
+        assert number_problem(doc_kind(gold["doc_type"]), normalise_number(gold["doc_number"]), gold["name"]) is None

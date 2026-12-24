@@ -1,0 +1,193 @@
+{
+  "n_per_scenario": 2000,
+  "seed": 7,
+  "scenarios": {
+    "Genuine, read correctly": {
+      "genuine": true,
+      "old_approve": 1.0,
+      "APPROVED": 1.0,
+      "MANUAL_REVIEW": 0.0,
+      "REJECTED": 0.0,
+      "not_ideal": 0,
+      "not_ideal_ci95": [
+        0.0,
+        0.0019
+      ],
+      "top_reasons": {}
+    },
+    "Genuine, name written differently on the two documents": {
+      "genuine": true,
+      "old_approve": 1.0,
+      "APPROVED": 0.984,
+      "MANUAL_REVIEW": 0.016,
+      "REJECTED": 0.0,
+      "not_ideal": 32,
+      "not_ideal_ci95": [
+        0.0114,
+        0.0225
+      ],
+      "top_reasons": {
+        "NAME_DIFFERS": 32
+      }
+    },
+    "Genuine, letters read for digits (O for 0)": {
+      "genuine": true,
+      "old_approve": 1.0,
+      "APPROVED": 1.0,
+      "MANUAL_REVIEW": 0.0,
+      "REJECTED": 0.0,
+      "not_ideal": 0,
+      "not_ideal_ci95": [
+        0.0,
+        0.0019
+      ],
+      "top_reasons": {
+        "DOC_NUMBER_REPAIRED": 1712
+      }
+    },
+    "Genuine, one digit misread": {
+      "genuine": true,
+      "old_approve": 1.0,
+      "APPROVED": 0.4745,
+      "MANUAL_REVIEW": 0.5255,
+      "REJECTED": 0.0,
+      "not_ideal": 1051,
+      "not_ideal_ci95": [
+        0.5036,
+        0.5473
+      ],
+      "top_reasons": {
+        "AADHAAR_CHECKSUM_INVALID": 1028,
+        "AADHAAR_FORMAT_INVALID": 23
+      }
+    },
+    "Made-up Aadhaar number": {
+      "genuine": false,
+      "old_approve": 1.0,
+      "APPROVED": 0.113,
+      "MANUAL_REVIEW": 0.887,
+      "REJECTED": 0.0,
+      "not_ideal": 226,
+      "not_ideal_ci95": [
+        0.0999,
+        0.1276
+      ],
+      "top_reasons": {
+        "AADHAAR_CHECKSUM_INVALID": 1774
+      }
+    },
+    "Made-up PAN": {
+      "genuine": false,
+      "old_approve": 1.0,
+      "APPROVED": 0.003,
+      "MANUAL_REVIEW": 0.997,
+      "REJECTED": 0.0,
+      "not_ideal": 6,
+      "not_ideal_ci95": [
+        0.0014,
+        0.0065
+      ],
+      "top_reasons": {
+        "PAN_FORMAT_INVALID": 1229,
+        "PAN_NOT_INDIVIDUAL": 690,
+        "PAN_INITIAL_MISMATCH": 75
+      }
+    },
+    "PAN number borrowed from someone else": {
+      "genuine": false,
+      "old_approve": 1.0,
+      "APPROVED": 0.1205,
+      "MANUAL_REVIEW": 0.8795,
+      "REJECTED": 0.0,
+      "not_ideal": 241,
+      "not_ideal_ci95": [
+        0.107,
+        0.1355
+      ],
+      "top_reasons": {
+        "PAN_INITIAL_MISMATCH": 1759
+      }
+    },
+    "Second document belongs to a stranger": {
+      "genuine": false,
+      "old_approve": 1.0,
+      "APPROVED": 0.0,
+      "MANUAL_REVIEW": 0.0055,
+      "REJECTED": 0.9945,
+      "not_ideal": 0,
+      "not_ideal_ci95": [
+        0.0,
+        0.0019
+      ],
+      "top_reasons": {
+        "DOB_MISMATCH": 2000,
+        "NAME_MISMATCH": 1989,
+        "NAME_DIFFERS": 4
+      }
+    },
+    "Second document belongs to a relative": {
+      "genuine": false,
+      "old_approve": 1.0,
+      "APPROVED": 0.0,
+      "MANUAL_REVIEW": 0.0845,
+      "REJECTED": 0.9155,
+      "not_ideal": 0,
+      "not_ideal_ci95": [
+        0.0,
+        0.0019
+      ],
+      "top_reasons": {
+        "DOB_MISMATCH": 1999,
+        "NAME_MISMATCH": 1831,
+        "NAME_DIFFERS": 160
+      }
+    },
+    "Second document belongs to a look-alike name": {
+      "genuine": false,
+      "old_approve": 1.0,
+      "APPROVED": 0.0,
+      "MANUAL_REVIEW": 0.9995,
+      "REJECTED": 0.0005,
+      "not_ideal": 0,
+      "not_ideal_ci95": [
+        0.0,
+        0.0019
+      ],
+      "top_reasons": {
+        "DOB_MISMATCH": 2000,
+        "NAME_DIFFERS": 1614,
+        "NAME_MISMATCH": 1
+      }
+    },
+    "Date of birth edited on one document": {
+      "genuine": false,
+      "old_approve": 1.0,
+      "APPROVED": 0.0,
+      "MANUAL_REVIEW": 1.0,
+      "REJECTED": 0.0,
+      "not_ideal": 0,
+      "not_ideal_ci95": [
+        0.0,
+        0.0019
+      ],
+      "top_reasons": {
+        "DOB_MISMATCH": 2000
+      }
+    },
+    "Applicant under 18": {
+      "genuine": false,
+      "old_approve": 1.0,
+      "APPROVED": 0.0,
+      "MANUAL_REVIEW": 0.0,
+      "REJECTED": 1.0,
+      "not_ideal": 0,
+      "not_ideal_ci95": [
+        0.0,
+        0.0019
+      ],
+      "top_reasons": {
+        "UNDERAGE_CONFIRMED": 2000
+      }
+    }
+  }
+}

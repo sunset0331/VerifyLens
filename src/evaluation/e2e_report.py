@@ -74,6 +74,7 @@ def score_application(case: Dict, response: Dict) -> Dict:
         "reasons": reasons,
         "fields": docs,
         "classifier_right": doc_kind(body.get("doc_type")) == case["order"][0] if ok else None,
+        "type_from": ("clip" if body.get("doc_scores") else "text") if ok else None,
         "face_score": body.get("face_score") if ok else None,
         "timings_ms": body.get("timings_ms") or {},
         "client_ms": response.get("client_ms"),
@@ -121,6 +122,7 @@ def summarise(cases: List[Dict], responses: List[Dict], cold_start_ms: Optional[
         "by_kind": per_kind,
         "fields_via_api": fields,
         "classifier_first_document": rate(sum(bool(r["classifier_right"]) for r in rows), len(rows)),
+        "document_type_from": "/".join(sorted({r.get("type_from") or "clip" for r in rows if r["verdict"] != "ERROR"})) or None,
         "face": {
             "same_person": {**spread(same), "not_detected": sum(s is None for s in same),
                             "min": min((s for s in same if s is not None), default=None)},
@@ -187,7 +189,9 @@ def markdown(m: Dict, run: Optional[Dict] = None) -> str:
               "| Card | name | dob | doc_number | doc_type | all four |", "|---|---|---|---|---|---|"]
     for kind, f in m["fields_via_api"].items():
         lines.append(f"| {kind} | " + " | ".join(_pct(f[x]) for x in (*FIELDS, "all_four")) + " |")
-    lines += ["", f"Image classifier (CLIP) right about the first card: {_pct(m['classifier_first_document'])}.", ""]
+    source = {"clip": "Image classifier (CLIP)", "text": "Document type read from the text (no image classifier)"}
+    label = source.get(m.get("document_type_from") or "clip", "Document type")
+    lines += ["", f"{label} right about the first card: {_pct(m['classifier_first_document'])}.", ""]
     sep = m.get("separator_comparison")
     if sep:
         lines += ["## OCR text joined with spaces or with \" | \"", "",

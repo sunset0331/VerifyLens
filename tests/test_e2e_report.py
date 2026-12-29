@@ -59,3 +59,14 @@ def test_separator_comparison_is_summarised_per_join():
 
 def test_percentile_interpolates():
     assert rep.percentile([1, 2, 3, 4], 50) == 2.5 and rep.percentile([], 50) is None
+
+
+def test_document_type_line_names_its_source():
+    cases = [_case("a", "genuine", "APPROVED")]
+    text_only = rep.summarise(cases, [_response("a", "APPROVED")], cold_start_ms=1.0)
+    assert text_only["document_type_from"] == "text"
+    assert "Document type read from the text (no image classifier) right about the first card" in rep.markdown(text_only, {})
+    with_clip = _response("a", "APPROVED")
+    with_clip["body"]["doc_scores"] = {"aadhaar": 0.3, "pan": 0.2}
+    m = rep.summarise(cases, [with_clip], cold_start_ms=1.0)
+    assert m["document_type_from"] == "clip" and "Image classifier (CLIP) right about" in rep.markdown(m, {})

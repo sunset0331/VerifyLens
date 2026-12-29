@@ -71,6 +71,10 @@ class ExtractionConfig:
     # ── OCR + LLM on llama.cpp (mode "ocr_llm_gguf": CPU serving) ─────────────
     gguf_model: str = ""  # a .gguf file, or "owner/repo/file.gguf" on the Hub; hf_model gives the chat template
 
+    # Document type from the CLIP image classifier ("clip"), or from the language model's
+    # own reading of the text ("none": no classifier is loaded).
+    doc_classifier: str = "clip"
+
 
 @dataclass
 class APIConfig:
@@ -141,7 +145,7 @@ def load_config(path: Path = CONFIG_PATH) -> AppConfig:
 
     # Environment overrides, so a container can be configured without editing files.
     env = {"VERIFYLENS_EXTRACTION_MODE": "mode", "VERIFYLENS_HF_MODEL": "hf_model", "VERIFYLENS_HF_ADAPTER": "hf_adapter",
-           "VERIFYLENS_GGUF_MODEL": "gguf_model"}
+           "VERIFYLENS_GGUF_MODEL": "gguf_model", "VERIFYLENS_DOC_CLASSIFIER": "doc_classifier"}
     for var, attr in env.items():
         if os.environ.get(var) is not None:
             setattr(cfg.extraction, attr, os.environ[var])

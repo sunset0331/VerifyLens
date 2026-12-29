@@ -24,6 +24,7 @@ from PIL import Image
 
 from src.decision import audit
 from src.decision.engine import FaceSignal, Policy, decide
+from src.decision.id_numbers import doc_kind
 from src.decision.masking import mask_fields
 from src.utils.config import config
 
@@ -47,15 +48,21 @@ class VerificationPipeline:
         self._face_detector = None
         self._face_embedder = None
         self._face_matcher = None
+        self._threads_set = False
         self.config = config
         # One face threshold for the whole service: the matcher's and the policy's.
         self.policy = Policy(face_approve_from=config.face.similarity_threshold)
 
+    def _uses_classifier(self) -> bool:
+        return self.config.extraction.doc_classifier.strip().lower() != "none"
+
     def _init_document_models(self):
-        if not self._doc_classifier:
+        if not self._threads_set:
             from src.utils.runtime import apply_cpu_threads
 
             apply_cpu_threads(self.config.runtime.cpu_threads)
+            self._threads_set = True
+        if self._uses_classifier() and not self._doc_classifier:
             from src.document.classifier import DocumentClassifier
 
             self._doc_classifier = DocumentClassifier()
@@ -96,14 +103,24 @@ class VerificationPipeline:
             self._face_matcher = FaceMatcher()
 
     def _read_document(self, image: Image.Image) -> Dict[str, Any]:
-        """Classify one ID image and extract its fields, timing each step."""
-        t0 = time.perf_counter()
-        detected_type, scores = self._doc_classifier.classify(image)
-        classify_ms = _ms_since(t0)
+        """Classify one ID image (if a classifier is configured) and extract its fields, timing each step.
+
+        Without a classifier the document type is the language model's reading of the
+        text, which the end-to-end test found right on 97-100 % of cards against CLIP's
+        59 %.
+        """
+        classify_ms, scores, detected_type = None, None, None
+        if self._uses_classifier():
+            t0 = time.perf_counter()
+            detected_type, scores = self._doc_classifier.classify(image)
+            classify_ms = _ms_since(t0)
         extraction = self._extractor.extract(image)
+        fields = extraction.fields.to_dict()
+        if not self._uses_classifier():
+            detected_type = doc_kind(fields.get("doc_type"))
         timings = {"classify": classify_ms, "ocr": extraction.ocr_latency_ms, "llm": extraction.latency_ms}
         return {"detected_type": detected_type, "scores": scores, "extraction": extraction,
-                "fields": extraction.fields.to_dict(), "timings": timings}
+                "fields": fields, "timings": timings}
 
     def _compare_faces(self, id_image: Image.Image, selfie_image: Image.Image) -> Dict[str, Any]:
         t0 = time.perf_counter()

@@ -36,3 +36,40 @@ def test_onednn_setting_comes_from_the_environment(monkeypatch):
     assert load_config().runtime.ocr_mkldnn is False
     monkeypatch.setenv("VERIFYLENS_OCR_MKLDNN", "1")
     assert load_config().runtime.ocr_mkldnn is True
+
+
+def test_page_preprocessing_is_left_to_paddleocr_unless_set(monkeypatch):
+    default = _engine_kwargs(monkeypatch)
+    assert "use_doc_orientation_classify" not in default and "use_doc_unwarping" not in default
+    off = _engine_kwargs(monkeypatch, doc_preprocess=False)
+    assert off["use_doc_orientation_classify"] is False and off["use_doc_unwarping"] is False
+
+
+def test_mobile_models_fall_back_to_the_next_known_pair(monkeypatch):
+    tried = []
+
+    def engine(**kw):
+        tried.append(kw.get("text_recognition_model_name"))
+        if kw.get("text_recognition_model_name") == "en_PP-OCRv5_mobile_rec":
+            raise ValueError("unknown model")
+        return object()
+
+    fake = types.ModuleType("paddleocr")
+    fake.PaddleOCR = engine
+    monkeypatch.setitem(sys.modules, "paddleocr", fake)
+    ocr = OCRExtractor(models="mobile")
+    ocr._get_engine()
+    assert tried == ["en_PP-OCRv5_mobile_rec", "PP-OCRv5_mobile_rec"]
+    assert ocr.model_names == {"detection": "PP-OCRv5_mobile_det", "recognition": "PP-OCRv5_mobile_rec"}
+    assert "text_detection_model_name" not in _engine_kwargs(monkeypatch)   # "default": PaddleOCR chooses
+
+
+def test_ocr_settings_come_from_the_environment(monkeypatch):
+    from src.utils.config import load_config
+
+    cfg = load_config()
+    assert cfg.runtime.ocr_doc_preprocess is None and cfg.runtime.ocr_models == "default"
+    monkeypatch.setenv("VERIFYLENS_OCR_DOC_PREPROCESS", "0")
+    monkeypatch.setenv("VERIFYLENS_OCR_MODELS", "mobile")
+    cfg = load_config()
+    assert cfg.runtime.ocr_doc_preprocess is False and cfg.runtime.ocr_models == "mobile"

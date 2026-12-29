@@ -223,6 +223,21 @@ def build(faces_dir: Path, out: Path, size: str = "full", seed: int = 7, today: 
     return cases
 
 
+def cards_in_turns(cases: List[Dict], n: int) -> List[Tuple[Dict, str]]:
+    """The first n cards (case, "aadhaar" or "pan"), taking cases in turn from each kind,
+    so every kind of application is represented however few cards are asked for."""
+    by_kind: Dict[str, List[Dict]] = {}
+    for case in cases:
+        by_kind.setdefault(case["kind"], []).append(case)
+    turns = [c for group in zip(*by_kind.values()) for c in group]
+    rest = [c for c in cases if c not in turns]
+    return [(case, kind) for case in turns + rest for kind in ("aadhaar", "pan")][:n]
+
+
+def load_cases(folder: Path) -> List[Dict]:
+    return [json.loads(line) for line in (folder / "cases.jsonl").read_text().splitlines() if line.strip()]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--faces", type=Path, required=True, help="LFW folder with one sub-folder per person")

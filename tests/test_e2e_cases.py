@@ -61,3 +61,12 @@ def test_one_changed_digit_always_breaks_the_check_digit():
         number = e2e.ids.make_aadhaar(rng)
         broken = e2e.break_check_digit(number, rng)
         assert broken[0] == number[0] and aadhaar_problem(normalise_number(broken)) == "AADHAAR_CHECKSUM_INVALID"
+
+
+def test_cards_come_in_turns_from_every_kind():
+    from src.evaluation.e2e_cases import cards_in_turns
+
+    cases = [{"id": f"{k}{i}", "kind": k} for k in ("genuine", "underage") for i in range(3)]
+    cards = cards_in_turns(cases, 5)
+    assert [(c["id"], kind) for c, kind in cards] == [
+        ("genuine0", "aadhaar"), ("genuine0", "pan"), ("underage0", "aadhaar"), ("underage0", "pan"), ("genuine1", "aadhaar")]

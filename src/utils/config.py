@@ -72,8 +72,9 @@ class ExtractionConfig:
     gguf_model: str = ""  # a .gguf file, or "owner/repo/file.gguf" on the Hub; hf_model gives the chat template
 
     # Document type from the CLIP image classifier ("clip"), or from the language model's
-    # own reading of the text ("none": no classifier is loaded).
-    doc_classifier: str = "clip"
+    # own reading of the text ("none": no classifier is loaded). "none" by default: CLIP
+    # named the type right on 57.5 % of end-to-end cards, the language model on 96-100 %.
+    doc_classifier: str = "none"
 
 
 @dataclass
@@ -97,10 +98,12 @@ class RuntimeConfig:
     # PaddleOCR's page preprocessing (whole-page orientation and unwarping) before the text
     # is found. None keeps the library's default; False skips it, for photos of cards that
     # are already upright and flat.
-    ocr_doc_preprocess: Optional[bool] = None
+    # Off by default: on the end-to-end test cards the speed study (results/speed) found the
+    # mobile models without it read every true field (60/60) in 4.4 s, against 16.0 s.
+    ocr_doc_preprocess: Optional[bool] = False
     # "default" keeps PaddleOCR's own text detection and recognition models; "mobile" asks
     # for its small ones, which are built for CPUs.
-    ocr_models: str = "default"
+    ocr_models: str = "mobile"
 
 
 @dataclass

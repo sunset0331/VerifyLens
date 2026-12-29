@@ -39,7 +39,7 @@ def test_onednn_setting_comes_from_the_environment(monkeypatch):
 
 
 def test_page_preprocessing_is_left_to_paddleocr_unless_set(monkeypatch):
-    default = _engine_kwargs(monkeypatch)
+    default = _engine_kwargs(monkeypatch, doc_preprocess=None)
     assert "use_doc_orientation_classify" not in default and "use_doc_unwarping" not in default
     off = _engine_kwargs(monkeypatch, doc_preprocess=False)
     assert off["use_doc_orientation_classify"] is False and off["use_doc_unwarping"] is False
@@ -68,8 +68,8 @@ def test_ocr_settings_come_from_the_environment(monkeypatch):
     from src.utils.config import load_config
 
     cfg = load_config()
-    assert cfg.runtime.ocr_doc_preprocess is None and cfg.runtime.ocr_models == "default"
-    monkeypatch.setenv("VERIFYLENS_OCR_DOC_PREPROCESS", "0")
-    monkeypatch.setenv("VERIFYLENS_OCR_MODELS", "mobile")
+    assert cfg.runtime.ocr_doc_preprocess is False and cfg.runtime.ocr_models == "mobile"   # the speed study's choice
+    monkeypatch.setenv("VERIFYLENS_OCR_DOC_PREPROCESS", "1")
+    monkeypatch.setenv("VERIFYLENS_OCR_MODELS", "default")
     cfg = load_config()
-    assert cfg.runtime.ocr_doc_preprocess is False and cfg.runtime.ocr_models == "mobile"
+    assert cfg.runtime.ocr_doc_preprocess is True and cfg.runtime.ocr_models == "default"

@@ -104,7 +104,8 @@ def test_bad_uploads_are_client_errors(post, monkeypatch):
     assert post(AADHAAR)[0].status_code == 413
 
 
-def test_response_reports_time_per_step(post):
+def test_response_reports_time_per_step(post, monkeypatch):
+    monkeypatch.setattr(pipeline.config.extraction, "doc_classifier", "clip")
     body = post(AADHAAR, PAN)[0].json()
     steps = body["timings_ms"]
     assert {"doc1_classify", "doc2_classify", "face", "decision", "total"} <= steps.keys()
@@ -122,6 +123,6 @@ def test_without_a_classifier_the_type_comes_from_the_text(post, monkeypatch):
 def test_classifier_setting_comes_from_the_environment(monkeypatch):
     from src.utils.config import load_config
 
+    assert load_config().extraction.doc_classifier == "none"   # CLIP is off unless asked for
+    monkeypatch.setenv("VERIFYLENS_DOC_CLASSIFIER", "clip")
     assert load_config().extraction.doc_classifier == "clip"
-    monkeypatch.setenv("VERIFYLENS_DOC_CLASSIFIER", "none")
-    assert load_config().extraction.doc_classifier == "none"

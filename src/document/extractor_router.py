@@ -11,6 +11,8 @@ Supported modes
   "hybrid"   →  HybridExtractor  (Approach 3: VLM doc_type + OCR+LoRA text)
   "ocr_llm_hf" → HFOCRLLMExtractor (Approach 1 on PyTorch/Transformers with a PEFT
                  adapter: Linux, Docker, CUDA)
+  "ocr_llm_gguf" → GGUFOCRLLMExtractor (Approach 1 on llama.cpp: the fine-tuned model
+                 merged into one GGUF file, for CPU serving)
 
 "ocr_llm", "vlm" and "hybrid" use Apple MLX and run only on Apple Silicon.
 
@@ -30,7 +32,7 @@ from typing import Optional
 
 from src.document.base_extractor import DocumentExtractor
 
-SUPPORTED_MODES = ("ocr_llm", "vlm", "hybrid", "ocr_llm_hf")
+SUPPORTED_MODES = ("ocr_llm", "vlm", "hybrid", "ocr_llm_hf", "ocr_llm_gguf")
 
 
 def get_extractor(
@@ -45,6 +47,8 @@ def get_extractor(
     ocr_llm_max_tokens: int = 128,
     hf_model: Optional[str] = None,
     hf_adapter: Optional[str] = None,
+    gguf_model: Optional[str] = None,
+    cpu_threads: int = 0,
 ) -> DocumentExtractor:
     """
     Instantiate and return the extractor for the requested mode.
@@ -72,6 +76,14 @@ def get_extractor(
         If mode is not one of the supported strings.
     """
     mode = mode.strip().lower()
+
+    if mode == "ocr_llm_gguf":
+        if not gguf_model:
+            raise ValueError("Mode 'ocr_llm_gguf' needs a GGUF model: set extraction.gguf_model or VERIFYLENS_GGUF_MODEL.")
+        from src.document.gguf_ocr_llm_extractor import _DEFAULT_TOKENIZER, GGUFOCRLLMExtractor
+
+        return GGUFOCRLLMExtractor(model_path=gguf_model, tokenizer_model=hf_model or _DEFAULT_TOKENIZER,
+                                   max_tokens=ocr_llm_max_tokens, n_threads=cpu_threads)
 
     if mode == "ocr_llm_hf":
         from src.document.hf_ocr_llm_extractor import _DEFAULT_HF_MODEL, HFOCRLLMExtractor

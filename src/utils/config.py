@@ -68,6 +68,9 @@ class ExtractionConfig:
     hf_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
     hf_adapter: str = ""  # PEFT adapter folder or Hub repo id; empty = base model
 
+    # ── OCR + LLM on llama.cpp (mode "ocr_llm_gguf": CPU serving) ─────────────
+    gguf_model: str = ""  # a .gguf file, or "owner/repo/file.gguf" on the Hub; hf_model gives the chat template
+
 
 @dataclass
 class APIConfig:
@@ -137,7 +140,8 @@ def load_config(path: Path = CONFIG_PATH) -> AppConfig:
         cfg.extraction = ExtractionConfig(**_filter(ExtractionConfig, raw["extraction"]))
 
     # Environment overrides, so a container can be configured without editing files.
-    env = {"VERIFYLENS_EXTRACTION_MODE": "mode", "VERIFYLENS_HF_MODEL": "hf_model", "VERIFYLENS_HF_ADAPTER": "hf_adapter"}
+    env = {"VERIFYLENS_EXTRACTION_MODE": "mode", "VERIFYLENS_HF_MODEL": "hf_model", "VERIFYLENS_HF_ADAPTER": "hf_adapter",
+           "VERIFYLENS_GGUF_MODEL": "gguf_model"}
     for var, attr in env.items():
         if os.environ.get(var) is not None:
             setattr(cfg.extraction, attr, os.environ[var])

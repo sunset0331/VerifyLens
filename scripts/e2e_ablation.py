@@ -40,7 +40,8 @@ def main() -> None:
     ex = config.extraction
     extractor = get_extractor(mode=ex.mode, ocr_llm_model=ex.ocr_llm_model, ocr_llm_adapter_path=ex.ocr_llm_adapter_path,
                               ocr_llm_max_tokens=ex.ocr_llm_max_tokens, hf_model=ex.hf_model,
-                              hf_adapter=ex.hf_adapter or None)
+                              hf_adapter=ex.hf_adapter or None, gguf_model=ex.gguf_model or None,
+                              cpu_threads=config.runtime.cpu_threads)
     ocr = extractor._get_ocr()
 
     cases = [json.loads(line) for line in (args.cases / "cases.jsonl").read_text().splitlines() if line.strip()]

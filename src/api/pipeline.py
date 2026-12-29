@@ -76,6 +76,8 @@ class VerificationPipeline:
                 ocr_llm_max_tokens=ex.ocr_llm_max_tokens,
                 hf_model=ex.hf_model,
                 hf_adapter=ex.hf_adapter or None,
+                gguf_model=ex.gguf_model or None,
+                cpu_threads=self.config.runtime.cpu_threads,
             )
             print(f"[Pipeline] Document extractor ready: {self._extractor.model_name}")
 

@@ -1,0 +1,4912 @@
+{
+  "run": {
+    "mode": "full",
+    "commit": "614b774",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "cores_used": 2,
+    "threads_per_library": 2,
+    "python": "3.13.18",
+    "server_peak_rss_mb": 11080,
+    "install_minutes": 12.2,
+    "model_download_minutes": 1.8,
+    "serving_minutes": 183.1
+  },
+  "applications": 120,
+  "errors": 0,
+  "verdict_as_expected": {
+    "k": 98,
+    "n": 120,
+    "rate": 0.8166666666666667,
+    "ci95": [
+      0.738,
+      0.8757
+    ]
+  },
+  "by_kind": {
+    "genuine": {
+      "n": 60,
+      "verdicts": {
+        "APPROVED": 39,
+        "MANUAL_REVIEW": 19,
+        "REJECTED": 2
+      },
+      "as_expected": {
+        "k": 39,
+        "n": 60,
+        "rate": 0.65,
+        "ci95": [
+          0.5236,
+          0.7583
+        ]
+      },
+      "approved": {
+        "k": 39,
+        "n": 60,
+        "rate": 0.65,
+        "ci95": [
+          0.5236,
+          0.7583
+        ]
+      },
+      "held_up_by": {
+        "FACE_UNCERTAIN": 12,
+        "NAME_NOT_IN_TEXT": 7,
+        "PAN_FORMAT_INVALID": 4,
+        "NUMBER_NOT_IN_TEXT": 3,
+        "FACE_MISMATCH": 2,
+        "NAME_DIFFERS": 2,
+        "SAME_DOCUMENT_TWICE": 2
+      }
+    },
+    "face_impostor": {
+      "n": 20,
+      "verdicts": {
+        "REJECTED": 20
+      },
+      "as_expected": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "not_approved": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      },
+      "expected_reason_found": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "ci95": [
+          0.8389,
+          1.0
+        ]
+      }
+    },
+    "name_mismatch": {
+      "n": 15,
+      "verdicts": {
+        "REJECTED": 15
+      },
+      "as_expected": {
+        "k": 15,
+        "n": 15,
+        "rate": 1.0,
+        "ci95": [
+          0.7961,
+          1.0
+        ]
+      },
+      "not_approved": {
+        "k": 15,
+        "n": 15,
+        "rate": 1.0,
+        "ci95": [
+          0.7961,
+          1.0
+        ]
+      },
+      "expected_reason_found": {
+        "k": 15,
+        "n": 15,
+        "rate": 1.0,
+        "ci95": [
+          0.7961,
+          1.0
+        ]
+      }
+    },
+    "bad_checksum": {
+      "n": 15,
+      "verdicts": {
+        "MANUAL_REVIEW": 14,
+        "REJECTED": 1
+      },
+      "as_expected": {
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333333333333333,
+        "ci95": [
+          0.7018,
+          0.9881
+        ]
+      },
+      "not_approved": {
+        "k": 15,
+        "n": 15,
+        "rate": 1.0,
+        "ci95": [
+          0.7961,
+          1.0
+        ]
+      },
+      "expected_reason_found": {
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333333333333333,
+        "ci95": [
+          0.7018,
+          0.9881
+        ]
+      }
+    },
+    "underage": {
+      "n": 10,
+      "verdicts": {
+        "REJECTED": 10
+      },
+      "as_expected": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.7225,
+          1.0
+        ]
+      },
+      "not_approved": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.7225,
+          1.0
+        ]
+      },
+      "expected_reason_found": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.7225,
+          1.0
+        ]
+      }
+    }
+  },
+  "fields_via_api": {
+    "aadhaar": {
+      "name": {
+        "k": 107,
+        "n": 120,
+        "rate": 0.8916666666666667,
+        "ci95": [
+          0.8234,
+          0.9356
+        ]
+      },
+      "dob": {
+        "k": 120,
+        "n": 120,
+        "rate": 1.0,
+        "ci95": [
+          0.969,
+          1.0
+        ]
+      },
+      "doc_number": {
+        "k": 120,
+        "n": 120,
+        "rate": 1.0,
+        "ci95": [
+          0.969,
+          1.0
+        ]
+      },
+      "doc_type": {
+        "k": 115,
+        "n": 120,
+        "rate": 0.9583333333333334,
+        "ci95": [
+          0.9062,
+          0.9821
+        ]
+      },
+      "all_four": {
+        "k": 104,
+        "n": 120,
+        "rate": 0.8666666666666667,
+        "ci95": [
+          0.7944,
+          0.9162
+        ]
+      }
+    },
+    "pan": {
+      "name": {
+        "k": 115,
+        "n": 120,
+        "rate": 0.9583333333333334,
+        "ci95": [
+          0.9062,
+          0.9821
+        ]
+      },
+      "dob": {
+        "k": 120,
+        "n": 120,
+        "rate": 1.0,
+        "ci95": [
+          0.969,
+          1.0
+        ]
+      },
+      "doc_number": {
+        "k": 115,
+        "n": 120,
+        "rate": 0.9583333333333334,
+        "ci95": [
+          0.9062,
+          0.9821
+        ]
+      },
+      "doc_type": {
+        "k": 120,
+        "n": 120,
+        "rate": 1.0,
+        "ci95": [
+          0.969,
+          1.0
+        ]
+      },
+      "all_four": {
+        "k": 110,
+        "n": 120,
+        "rate": 0.9166666666666666,
+        "ci95": [
+          0.8534,
+          0.9541
+        ]
+      }
+    }
+  },
+  "classifier_first_document": {
+    "k": 69,
+    "n": 120,
+    "rate": 0.575,
+    "ci95": [
+      0.4856,
+      0.6598
+    ]
+  },
+  "face": {
+    "same_person": {
+      "n": 100,
+      "p50": 0.8,
+      "p95": 0.9,
+      "max": 1.0,
+      "not_detected": 0,
+      "min": 0.1541
+    },
+    "different_person": {
+      "n": 20,
+      "p50": 0.0,
+      "p95": 0.2,
+      "max": 0.3,
+      "not_detected": 0
+    }
+  },
+  "latency_ms": {
+    "cold_start": 112427.2,
+    "per_application": {
+      "n": 120,
+      "p50": 85986.6,
+      "p95": 95342.3,
+      "max": 112535.5
+    },
+    "steps": {
+      "decision": {
+        "n": 120,
+        "p50": 1.1,
+        "p95": 1.7,
+        "max": 3.1
+      },
+      "doc1_classify": {
+        "n": 120,
+        "p50": 1986.5,
+        "p95": 2195.0,
+        "max": 2761.2
+      },
+      "doc1_llm": {
+        "n": 120,
+        "p50": 24318.2,
+        "p95": 28602.3,
+        "max": 36718.5
+      },
+      "doc1_ocr": {
+        "n": 120,
+        "p50": 17051.7,
+        "p95": 18556.6,
+        "max": 24333.4
+      },
+      "doc2_classify": {
+        "n": 120,
+        "p50": 1787.9,
+        "p95": 1940.9,
+        "max": 4387.0
+      },
+      "doc2_llm": {
+        "n": 120,
+        "p50": 24339.9,
+        "p95": 28388.4,
+        "max": 33587.4
+      },
+      "doc2_ocr": {
+        "n": 120,
+        "p50": 17084.8,
+        "p95": 18867.5,
+        "max": 20629.2
+      },
+      "face": {
+        "n": 120,
+        "p50": 706.2,
+        "p95": 810.3,
+        "max": 1015.9
+      },
+      "total": {
+        "n": 120,
+        "p50": 85970.9,
+        "p95": 95324.4,
+        "max": 112515.8
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "0000_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8607,
+      "timings_ms": {
+        "doc1_classify": 2035.7,
+        "doc1_ocr": 16834.7,
+        "doc1_llm": 22776.0,
+        "doc2_classify": 1784.6,
+        "doc2_ocr": 15793.0,
+        "doc2_llm": 24318.2,
+        "face": 794.3,
+        "decision": 1.0,
+        "total": 83545.2
+      },
+      "client_ms": 83559.6
+    },
+    {
+      "id": "0001_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.5969,
+      "timings_ms": {
+        "doc1_classify": 2034.8,
+        "doc1_ocr": 17363.7,
+        "doc1_llm": 24024.4,
+        "doc2_classify": 1684.5,
+        "doc2_ocr": 15586.1,
+        "doc2_llm": 25303.1,
+        "face": 703.6,
+        "decision": 1.6,
+        "total": 86000.8
+      },
+      "client_ms": 86017.8
+    },
+    {
+      "id": "0002_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8085,
+      "timings_ms": {
+        "doc1_classify": 1997.4,
+        "doc1_ocr": 15568.1,
+        "doc1_llm": 24773.6,
+        "doc2_classify": 1714.8,
+        "doc2_ocr": 18158.8,
+        "doc2_llm": 22443.3,
+        "face": 633.5,
+        "decision": 1.0,
+        "total": 84658.9
+      },
+      "client_ms": 84674.9
+    },
+    {
+      "id": "0003_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7582,
+      "timings_ms": {
+        "doc1_classify": 1919.3,
+        "doc1_ocr": 16114.2,
+        "doc1_llm": 24541.6,
+        "doc2_classify": 1749.0,
+        "doc2_ocr": 17102.4,
+        "doc2_llm": 22169.5,
+        "face": 681.9,
+        "decision": 1.0,
+        "total": 83599.3
+      },
+      "client_ms": 83614.2
+    },
+    {
+      "id": "0004_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.3401,
+      "timings_ms": {
+        "doc1_classify": 2064.6,
+        "doc1_ocr": 15809.6,
+        "doc1_llm": 24741.6,
+        "doc2_classify": 1792.6,
+        "doc2_ocr": 17577.4,
+        "doc2_llm": 23462.8,
+        "face": 741.6,
+        "decision": 1.1,
+        "total": 85451.8
+      },
+      "client_ms": 85466.9
+    },
+    {
+      "id": "0005_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN",
+        "NAME_DIFFERS",
+        "NAME_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.6093,
+      "timings_ms": {
+        "doc1_classify": 2761.2,
+        "doc1_ocr": 24333.4,
+        "doc1_llm": 25557.4,
+        "doc2_classify": 1883.5,
+        "doc2_ocr": 18223.1,
+        "doc2_llm": 22468.3,
+        "face": 1015.9,
+        "decision": 1.1,
+        "total": 95230.2
+      },
+      "client_ms": 95248.1
+    },
+    {
+      "id": "0006_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.7314,
+      "timings_ms": {
+        "doc1_classify": 2019.5,
+        "doc1_ocr": 17649.7,
+        "doc1_llm": 21674.6,
+        "doc2_classify": 1724.5,
+        "doc2_ocr": 15846.9,
+        "doc2_llm": 23549.4,
+        "face": 703.9,
+        "decision": 1.0,
+        "total": 82467.7
+      },
+      "client_ms": 82482.9
+    },
+    {
+      "id": "0007_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8986,
+      "timings_ms": {
+        "doc1_classify": 1874.3,
+        "doc1_ocr": 17498.1,
+        "doc1_llm": 22877.0,
+        "doc2_classify": 1807.6,
+        "doc2_ocr": 15903.3,
+        "doc2_llm": 24783.0,
+        "face": 664.1,
+        "decision": 1.1,
+        "total": 84746.8
+      },
+      "client_ms": 84761.4
+    },
+    {
+      "id": "0008_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8252,
+      "timings_ms": {
+        "doc1_classify": 2080.8,
+        "doc1_ocr": 15785.8,
+        "doc1_llm": 24013.8,
+        "doc2_classify": 1718.8,
+        "doc2_ocr": 17747.5,
+        "doc2_llm": 22150.6,
+        "face": 764.4,
+        "decision": 1.2,
+        "total": 83500.7
+      },
+      "client_ms": 83516.0
+    },
+    {
+      "id": "0009_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.6588,
+      "timings_ms": {
+        "doc1_classify": 1947.5,
+        "doc1_ocr": 16120.2,
+        "doc1_llm": 24146.3,
+        "doc2_classify": 1793.3,
+        "doc2_ocr": 17230.5,
+        "doc2_llm": 22183.9,
+        "face": 669.0,
+        "decision": 1.1,
+        "total": 83424.7
+      },
+      "client_ms": 83439.7
+    },
+    {
+      "id": "0010_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "NAME_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8957,
+      "timings_ms": {
+        "doc1_classify": 1986.1,
+        "doc1_ocr": 14758.2,
+        "doc1_llm": 25417.3,
+        "doc2_classify": 1749.6,
+        "doc2_ocr": 18883.6,
+        "doc2_llm": 24026.2,
+        "face": 731.1,
+        "decision": 1.7,
+        "total": 86824.7
+      },
+      "client_ms": 86840.3
+    },
+    {
+      "id": "0011_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7062,
+      "timings_ms": {
+        "doc1_classify": 2133.8,
+        "doc1_ocr": 16469.4,
+        "doc1_llm": 25080.8,
+        "doc2_classify": 1823.8,
+        "doc2_ocr": 17371.1,
+        "doc2_llm": 22946.7,
+        "face": 638.5,
+        "decision": 1.2,
+        "total": 85829.0
+      },
+      "client_ms": 85844.5
+    },
+    {
+      "id": "0012_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8467,
+      "timings_ms": {
+        "doc1_classify": 2119.6,
+        "doc1_ocr": 15703.2,
+        "doc1_llm": 29624.3,
+        "doc2_classify": 4387.0,
+        "doc2_ocr": 20333.4,
+        "doc2_llm": 23036.2,
+        "face": 699.5,
+        "decision": 3.1,
+        "total": 95214.0
+      },
+      "client_ms": 95231.6
+    },
+    {
+      "id": "0013_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8384,
+      "timings_ms": {
+        "doc1_classify": 2027.0,
+        "doc1_ocr": 16590.8,
+        "doc1_llm": 26011.3,
+        "doc2_classify": 1855.3,
+        "doc2_ocr": 17067.1,
+        "doc2_llm": 23037.0,
+        "face": 723.3,
+        "decision": 1.2,
+        "total": 86591.9
+      },
+      "client_ms": 86608.4
+    },
+    {
+      "id": "0014_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7495,
+      "timings_ms": {
+        "doc1_classify": 2009.7,
+        "doc1_ocr": 15394.3,
+        "doc1_llm": 28556.6,
+        "doc2_classify": 1918.2,
+        "doc2_ocr": 18884.1,
+        "doc2_llm": 26510.9,
+        "face": 757.6,
+        "decision": 2.4,
+        "total": 93278.5
+      },
+      "client_ms": 93293.6
+    },
+    {
+      "id": "0015_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.819,
+      "timings_ms": {
+        "doc1_classify": 2131.8,
+        "doc1_ocr": 16276.2,
+        "doc1_llm": 25527.1,
+        "doc2_classify": 1824.9,
+        "doc2_ocr": 17697.4,
+        "doc2_llm": 22376.9,
+        "face": 734.8,
+        "decision": 1.0,
+        "total": 85837.2
+      },
+      "client_ms": 85856.0
+    },
+    {
+      "id": "0016_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.799,
+      "timings_ms": {
+        "doc1_classify": 2107.2,
+        "doc1_ocr": 17577.6,
+        "doc1_llm": 22087.1,
+        "doc2_classify": 1767.8,
+        "doc2_ocr": 17633.9,
+        "doc2_llm": 23544.5,
+        "face": 712.4,
+        "decision": 1.2,
+        "total": 84722.0
+      },
+      "client_ms": 84738.3
+    },
+    {
+      "id": "0017_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.9236,
+      "timings_ms": {
+        "doc1_classify": 1980.4,
+        "doc1_ocr": 16627.6,
+        "doc1_llm": 25221.0,
+        "doc2_classify": 1829.4,
+        "doc2_ocr": 17496.8,
+        "doc2_llm": 23589.2,
+        "face": 715.3,
+        "decision": 1.0,
+        "total": 86748.1
+      },
+      "client_ms": 86765.1
+    },
+    {
+      "id": "0018_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.9017,
+      "timings_ms": {
+        "doc1_classify": 2010.3,
+        "doc1_ocr": 16365.9,
+        "doc1_llm": 25953.1,
+        "doc2_classify": 1790.6,
+        "doc2_ocr": 18197.8,
+        "doc2_llm": 24051.7,
+        "face": 694.5,
+        "decision": 1.0,
+        "total": 88372.4
+      },
+      "client_ms": 88387.5
+    },
+    {
+      "id": "0019_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.6487,
+      "timings_ms": {
+        "doc1_classify": 2119.7,
+        "doc1_ocr": 18798.1,
+        "doc1_llm": 22825.0,
+        "doc2_classify": 1872.2,
+        "doc2_ocr": 15488.8,
+        "doc2_llm": 24771.7,
+        "face": 781.4,
+        "decision": 0.9,
+        "total": 85878.6
+      },
+      "client_ms": 85895.6
+    },
+    {
+      "id": "0020_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.7406,
+      "timings_ms": {
+        "doc1_classify": 1958.6,
+        "doc1_ocr": 17133.1,
+        "doc1_llm": 24044.0,
+        "doc2_classify": 1789.1,
+        "doc2_ocr": 16409.3,
+        "doc2_llm": 24770.1,
+        "face": 681.9,
+        "decision": 1.1,
+        "total": 86108.2
+      },
+      "client_ms": 86124.0
+    },
+    {
+      "id": "0021_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.7634,
+      "timings_ms": {
+        "doc1_classify": 1921.6,
+        "doc1_ocr": 18268.4,
+        "doc1_llm": 23872.2,
+        "doc2_classify": 1699.6,
+        "doc2_ocr": 15565.6,
+        "doc2_llm": 25879.3,
+        "face": 705.9,
+        "decision": 1.1,
+        "total": 87210.6
+      },
+      "client_ms": 87225.8
+    },
+    {
+      "id": "0022_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8181,
+      "timings_ms": {
+        "doc1_classify": 2076.2,
+        "doc1_ocr": 17580.9,
+        "doc1_llm": 22771.6,
+        "doc2_classify": 1728.6,
+        "doc2_ocr": 15933.3,
+        "doc2_llm": 23722.7,
+        "face": 744.2,
+        "decision": 1.0,
+        "total": 83816.6
+      },
+      "client_ms": 83832.4
+    },
+    {
+      "id": "0023_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8453,
+      "timings_ms": {
+        "doc1_classify": 1960.7,
+        "doc1_ocr": 18095.6,
+        "doc1_llm": 22499.8,
+        "doc2_classify": 1870.5,
+        "doc2_ocr": 16830.2,
+        "doc2_llm": 25850.9,
+        "face": 675.1,
+        "decision": 1.1,
+        "total": 87111.7
+      },
+      "client_ms": 87126.8
+    },
+    {
+      "id": "0024_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.9352,
+      "timings_ms": {
+        "doc1_classify": 2034.2,
+        "doc1_ocr": 16220.5,
+        "doc1_llm": 25626.1,
+        "doc2_classify": 1760.2,
+        "doc2_ocr": 17522.4,
+        "doc2_llm": 23577.7,
+        "face": 658.8,
+        "decision": 1.2,
+        "total": 86744.6
+      },
+      "client_ms": 86761.6
+    },
+    {
+      "id": "0025_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.7805,
+      "timings_ms": {
+        "doc1_classify": 1910.4,
+        "doc1_ocr": 18089.7,
+        "doc1_llm": 23353.2,
+        "doc2_classify": 1869.0,
+        "doc2_ocr": 16287.7,
+        "doc2_llm": 24986.4,
+        "face": 648.6,
+        "decision": 1.1,
+        "total": 86499.5
+      },
+      "client_ms": 86514.2
+    },
+    {
+      "id": "0026_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8838,
+      "timings_ms": {
+        "doc1_classify": 2212.8,
+        "doc1_ocr": 15930.5,
+        "doc1_llm": 30918.8,
+        "doc2_classify": 2966.8,
+        "doc2_ocr": 18775.8,
+        "doc2_llm": 24167.6,
+        "face": 743.6,
+        "decision": 1.6,
+        "total": 94976.9
+      },
+      "client_ms": 94994.8
+    },
+    {
+      "id": "0027_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7632,
+      "timings_ms": {
+        "doc1_classify": 2053.4,
+        "doc1_ocr": 15869.2,
+        "doc1_llm": 26761.6,
+        "doc2_classify": 1894.6,
+        "doc2_ocr": 17536.7,
+        "doc2_llm": 24467.7,
+        "face": 759.6,
+        "decision": 1.5,
+        "total": 88590.7
+      },
+      "client_ms": 88609.1
+    },
+    {
+      "id": "0028_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN",
+        "PAN_FORMAT_INVALID",
+        "SAME_DOCUMENT_TWICE"
+      ],
+      "fields": {
+        "pan": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": false
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.6389,
+      "timings_ms": {
+        "doc1_classify": 2251.8,
+        "doc1_ocr": 17549.8,
+        "doc1_llm": 24026.6,
+        "doc2_classify": 1759.5,
+        "doc2_ocr": 15726.9,
+        "doc2_llm": 26957.8,
+        "face": 706.0,
+        "decision": 1.2,
+        "total": 88275.8
+      },
+      "client_ms": 88292.1
+    },
+    {
+      "id": "0029_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7579,
+      "timings_ms": {
+        "doc1_classify": 1970.0,
+        "doc1_ocr": 16512.3,
+        "doc1_llm": 26505.8,
+        "doc2_classify": 1815.3,
+        "doc2_ocr": 17122.3,
+        "doc2_llm": 23574.2,
+        "face": 827.9,
+        "decision": 1.4,
+        "total": 87503.8
+      },
+      "client_ms": 87518.8
+    },
+    {
+      "id": "0030_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.6798,
+      "timings_ms": {
+        "doc1_classify": 2098.9,
+        "doc1_ocr": 18014.8,
+        "doc1_llm": 24549.4,
+        "doc2_classify": 1795.6,
+        "doc2_ocr": 16150.5,
+        "doc2_llm": 30760.7,
+        "face": 699.0,
+        "decision": 1.0,
+        "total": 93372.9
+      },
+      "client_ms": 93390.3
+    },
+    {
+      "id": "0031_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7383,
+      "timings_ms": {
+        "doc1_classify": 1969.1,
+        "doc1_ocr": 16831.9,
+        "doc1_llm": 26397.4,
+        "doc2_classify": 1796.8,
+        "doc2_ocr": 17276.2,
+        "doc2_llm": 25371.6,
+        "face": 739.0,
+        "decision": 1.0,
+        "total": 89645.8
+      },
+      "client_ms": 89663.5
+    },
+    {
+      "id": "0032_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.1541,
+      "timings_ms": {
+        "doc1_classify": 2096.1,
+        "doc1_ocr": 17281.4,
+        "doc1_llm": 23329.6,
+        "doc2_classify": 1742.3,
+        "doc2_ocr": 16277.1,
+        "doc2_llm": 26053.9,
+        "face": 684.2,
+        "decision": 1.0,
+        "total": 86783.5
+      },
+      "client_ms": 86799.9
+    },
+    {
+      "id": "0033_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7353,
+      "timings_ms": {
+        "doc1_classify": 1991.9,
+        "doc1_ocr": 15790.7,
+        "doc1_llm": 26179.0,
+        "doc2_classify": 1822.7,
+        "doc2_ocr": 17214.4,
+        "doc2_llm": 23023.3,
+        "face": 688.9,
+        "decision": 1.0,
+        "total": 86025.0
+      },
+      "client_ms": 86039.2
+    },
+    {
+      "id": "0034_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8135,
+      "timings_ms": {
+        "doc1_classify": 1929.0,
+        "doc1_ocr": 16927.7,
+        "doc1_llm": 22915.3,
+        "doc2_classify": 1746.8,
+        "doc2_ocr": 17970.1,
+        "doc2_llm": 25612.1,
+        "face": 750.0,
+        "decision": 1.3,
+        "total": 87104.4
+      },
+      "client_ms": 87119.8
+    },
+    {
+      "id": "0035_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "NUMBER_NOT_IN_TEXT",
+        "PAN_FORMAT_INVALID",
+        "SAME_DOCUMENT_TWICE"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": false
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": false,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7702,
+      "timings_ms": {
+        "doc1_classify": 2006.8,
+        "doc1_ocr": 16447.8,
+        "doc1_llm": 22995.6,
+        "doc2_classify": 1742.2,
+        "doc2_ocr": 17188.6,
+        "doc2_llm": 22647.8,
+        "face": 672.7,
+        "decision": 1.1,
+        "total": 83032.0
+      },
+      "client_ms": 83048.4
+    },
+    {
+      "id": "0036_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8375,
+      "timings_ms": {
+        "doc1_classify": 1881.8,
+        "doc1_ocr": 15801.7,
+        "doc1_llm": 25609.1,
+        "doc2_classify": 1817.0,
+        "doc2_ocr": 17860.5,
+        "doc2_llm": 22600.1,
+        "face": 687.6,
+        "decision": 1.0,
+        "total": 85573.2
+      },
+      "client_ms": 85587.9
+    },
+    {
+      "id": "0037_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7731,
+      "timings_ms": {
+        "doc1_classify": 2063.5,
+        "doc1_ocr": 16158.3,
+        "doc1_llm": 24986.0,
+        "doc2_classify": 1655.4,
+        "doc2_ocr": 17760.1,
+        "doc2_llm": 23142.7,
+        "face": 701.1,
+        "decision": 1.1,
+        "total": 85769.4
+      },
+      "client_ms": 85784.6
+    },
+    {
+      "id": "0038_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.5846,
+      "timings_ms": {
+        "doc1_classify": 1959.5,
+        "doc1_ocr": 17556.3,
+        "doc1_llm": 22684.2,
+        "doc2_classify": 1804.5,
+        "doc2_ocr": 16877.9,
+        "doc2_llm": 27058.3,
+        "face": 702.4,
+        "decision": 1.1,
+        "total": 87943.6
+      },
+      "client_ms": 87964.5
+    },
+    {
+      "id": "0039_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.712,
+      "timings_ms": {
+        "doc1_classify": 2043.1,
+        "doc1_ocr": 18642.6,
+        "doc1_llm": 22864.2,
+        "doc2_classify": 1770.3,
+        "doc2_ocr": 15625.0,
+        "doc2_llm": 25022.8,
+        "face": 735.1,
+        "decision": 1.0,
+        "total": 85971.0
+      },
+      "client_ms": 85987.9
+    },
+    {
+      "id": "0040_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.5227,
+      "timings_ms": {
+        "doc1_classify": 1964.5,
+        "doc1_ocr": 15472.6,
+        "doc1_llm": 26300.1,
+        "doc2_classify": 1867.6,
+        "doc2_ocr": 18178.4,
+        "doc2_llm": 23410.4,
+        "face": 685.9,
+        "decision": 1.0,
+        "total": 87197.3
+      },
+      "client_ms": 87213.2
+    },
+    {
+      "id": "0041_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.849,
+      "timings_ms": {
+        "doc1_classify": 2004.7,
+        "doc1_ocr": 16263.4,
+        "doc1_llm": 25262.1,
+        "doc2_classify": 1734.6,
+        "doc2_ocr": 18357.2,
+        "doc2_llm": 24216.6,
+        "face": 666.4,
+        "decision": 1.5,
+        "total": 87842.7
+      },
+      "client_ms": 87858.8
+    },
+    {
+      "id": "0042_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "NUMBER_NOT_IN_TEXT",
+        "PAN_FORMAT_INVALID"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": false,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7305,
+      "timings_ms": {
+        "doc1_classify": 2064.7,
+        "doc1_ocr": 16757.5,
+        "doc1_llm": 25575.3,
+        "doc2_classify": 1805.4,
+        "doc2_ocr": 18182.7,
+        "doc2_llm": 23893.8,
+        "face": 707.1,
+        "decision": 1.7,
+        "total": 88283.3
+      },
+      "client_ms": 88300.4
+    },
+    {
+      "id": "0043_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.7961,
+      "timings_ms": {
+        "doc1_classify": 1919.5,
+        "doc1_ocr": 18394.6,
+        "doc1_llm": 22918.8,
+        "doc2_classify": 1808.7,
+        "doc2_ocr": 15785.2,
+        "doc2_llm": 24202.4,
+        "face": 734.9,
+        "decision": 1.1,
+        "total": 85032.6
+      },
+      "client_ms": 85049.4
+    },
+    {
+      "id": "0044_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.5983,
+      "timings_ms": {
+        "doc1_classify": 1993.4,
+        "doc1_ocr": 17454.3,
+        "doc1_llm": 22942.4,
+        "doc2_classify": 1722.9,
+        "doc2_ocr": 15693.8,
+        "doc2_llm": 25081.5,
+        "face": 715.1,
+        "decision": 1.1,
+        "total": 84891.3
+      },
+      "client_ms": 84906.8
+    },
+    {
+      "id": "0045_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.7206,
+      "timings_ms": {
+        "doc1_classify": 1937.6,
+        "doc1_ocr": 17607.0,
+        "doc1_llm": 23168.5,
+        "doc2_classify": 1799.1,
+        "doc2_ocr": 16260.5,
+        "doc2_llm": 24520.8,
+        "face": 775.9,
+        "decision": 1.0,
+        "total": 85296.7
+      },
+      "client_ms": 85311.3
+    },
+    {
+      "id": "0046_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8533,
+      "timings_ms": {
+        "doc1_classify": 2150.0,
+        "doc1_ocr": 17192.1,
+        "doc1_llm": 23066.4,
+        "doc2_classify": 1737.1,
+        "doc2_ocr": 16215.7,
+        "doc2_llm": 24195.6,
+        "face": 689.6,
+        "decision": 1.0,
+        "total": 84559.8
+      },
+      "client_ms": 84575.5
+    },
+    {
+      "id": "0047_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "NAME_DIFFERS",
+        "NAME_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8745,
+      "timings_ms": {
+        "doc1_classify": 1951.5,
+        "doc1_ocr": 16568.0,
+        "doc1_llm": 25338.7,
+        "doc2_classify": 1770.1,
+        "doc2_ocr": 17035.4,
+        "doc2_llm": 23303.8,
+        "face": 746.2,
+        "decision": 1.0,
+        "total": 85970.7
+      },
+      "client_ms": 85985.3
+    },
+    {
+      "id": "0048_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8916,
+      "timings_ms": {
+        "doc1_classify": 1987.0,
+        "doc1_ocr": 17435.9,
+        "doc1_llm": 22733.9,
+        "doc2_classify": 1713.2,
+        "doc2_ocr": 19378.4,
+        "doc2_llm": 31865.5,
+        "face": 706.7,
+        "decision": 1.9,
+        "total": 95119.0
+      },
+      "client_ms": 95138.7
+    },
+    {
+      "id": "0049_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "NAME_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.7258,
+      "timings_ms": {
+        "doc1_classify": 2174.0,
+        "doc1_ocr": 17900.4,
+        "doc1_llm": 22343.4,
+        "doc2_classify": 1788.1,
+        "doc2_ocr": 15538.0,
+        "doc2_llm": 25455.9,
+        "face": 700.4,
+        "decision": 1.1,
+        "total": 85203.5
+      },
+      "client_ms": 85232.7
+    },
+    {
+      "id": "0050_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.606,
+      "timings_ms": {
+        "doc1_classify": 1991.6,
+        "doc1_ocr": 15815.7,
+        "doc1_llm": 25739.7,
+        "doc2_classify": 1784.4,
+        "doc2_ocr": 18083.6,
+        "doc2_llm": 25021.7,
+        "face": 775.8,
+        "decision": 1.1,
+        "total": 88439.9
+      },
+      "client_ms": 88455.5
+    },
+    {
+      "id": "0051_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.5032,
+      "timings_ms": {
+        "doc1_classify": 1973.1,
+        "doc1_ocr": 18084.5,
+        "doc1_llm": 24741.5,
+        "doc2_classify": 1793.5,
+        "doc2_ocr": 16071.7,
+        "doc2_llm": 28263.5,
+        "face": 638.3,
+        "decision": 1.0,
+        "total": 90931.0
+      },
+      "client_ms": 90946.2
+    },
+    {
+      "id": "0052_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "NAME_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8546,
+      "timings_ms": {
+        "doc1_classify": 2183.4,
+        "doc1_ocr": 18240.0,
+        "doc1_llm": 27880.1,
+        "doc2_classify": 2262.6,
+        "doc2_ocr": 18866.7,
+        "doc2_llm": 33262.4,
+        "face": 772.5,
+        "decision": 1.1,
+        "total": 102698.9
+      },
+      "client_ms": 102715.7
+    },
+    {
+      "id": "0053_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8664,
+      "timings_ms": {
+        "doc1_classify": 2172.3,
+        "doc1_ocr": 17565.9,
+        "doc1_llm": 31559.3,
+        "doc2_classify": 2221.3,
+        "doc2_ocr": 20076.3,
+        "doc2_llm": 30851.7,
+        "face": 787.4,
+        "decision": 1.1,
+        "total": 104450.3
+      },
+      "client_ms": 104473.1
+    },
+    {
+      "id": "0054_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8714,
+      "timings_ms": {
+        "doc1_classify": 2474.4,
+        "doc1_ocr": 18615.1,
+        "doc1_llm": 29470.0,
+        "doc2_classify": 1884.1,
+        "doc2_ocr": 18085.4,
+        "doc2_llm": 26935.1,
+        "face": 810.0,
+        "decision": 1.0,
+        "total": 97467.0
+      },
+      "client_ms": 97484.5
+    },
+    {
+      "id": "0055_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.5732,
+      "timings_ms": {
+        "doc1_classify": 1974.6,
+        "doc1_ocr": 18553.5,
+        "doc1_llm": 23140.7,
+        "doc2_classify": 1788.9,
+        "doc2_ocr": 16110.1,
+        "doc2_llm": 24413.6,
+        "face": 742.0,
+        "decision": 1.1,
+        "total": 85984.9
+      },
+      "client_ms": 86001.4
+    },
+    {
+      "id": "0056_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.6373,
+      "timings_ms": {
+        "doc1_classify": 1977.7,
+        "doc1_ocr": 15464.0,
+        "doc1_llm": 26328.4,
+        "doc2_classify": 1862.8,
+        "doc2_ocr": 18454.6,
+        "doc2_llm": 24890.0,
+        "face": 758.3,
+        "decision": 1.0,
+        "total": 88980.6
+      },
+      "client_ms": 88996.2
+    },
+    {
+      "id": "0057_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "FACE_UNCERTAIN",
+        "NAME_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.5616,
+      "timings_ms": {
+        "doc1_classify": 2171.7,
+        "doc1_ocr": 16176.7,
+        "doc1_llm": 25048.4,
+        "doc2_classify": 1787.9,
+        "doc2_ocr": 18798.0,
+        "doc2_llm": 33127.7,
+        "face": 816.8,
+        "decision": 1.3,
+        "total": 97113.9
+      },
+      "client_ms": 97132.0
+    },
+    {
+      "id": "0058_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "NAME_NOT_IN_TEXT",
+        "NUMBER_NOT_IN_TEXT",
+        "PAN_FORMAT_INVALID"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": false,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8958,
+      "timings_ms": {
+        "doc1_classify": 2268.3,
+        "doc1_ocr": 18030.8,
+        "doc1_llm": 36048.0,
+        "doc2_classify": 1948.1,
+        "doc2_ocr": 20629.2,
+        "doc2_llm": 33587.4,
+        "face": 780.6,
+        "decision": 1.3,
+        "total": 112515.8
+      },
+      "client_ms": 112535.5
+    },
+    {
+      "id": "0059_genuine",
+      "kind": "genuine",
+      "expected": "APPROVED",
+      "verdict": "APPROVED",
+      "reasons": [],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.698,
+      "timings_ms": {
+        "doc1_classify": 2302.3,
+        "doc1_ocr": 19145.8,
+        "doc1_llm": 36718.5,
+        "doc2_classify": 2040.9,
+        "doc2_ocr": 18144.0,
+        "doc2_llm": 23620.2,
+        "face": 727.3,
+        "decision": 1.0,
+        "total": 101975.6
+      },
+      "client_ms": 101993.7
+    },
+    {
+      "id": "0060_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.1788,
+      "timings_ms": {
+        "doc1_classify": 2117.0,
+        "doc1_ocr": 17015.3,
+        "doc1_llm": 22452.7,
+        "doc2_classify": 1726.8,
+        "doc2_ocr": 15737.5,
+        "doc2_llm": 24652.6,
+        "face": 716.3,
+        "decision": 0.9,
+        "total": 83704.8
+      },
+      "client_ms": 83719.8
+    },
+    {
+      "id": "0061_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0834,
+      "timings_ms": {
+        "doc1_classify": 1896.3,
+        "doc1_ocr": 16774.7,
+        "doc1_llm": 24196.0,
+        "doc2_classify": 1740.1,
+        "doc2_ocr": 16870.5,
+        "doc2_llm": 21965.0,
+        "face": 661.5,
+        "decision": 1.1,
+        "total": 83445.6
+      },
+      "client_ms": 83460.1
+    },
+    {
+      "id": "0062_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 1951.8,
+        "doc1_ocr": 17071.1,
+        "doc1_llm": 22726.8,
+        "doc2_classify": 1773.8,
+        "doc2_ocr": 15998.2,
+        "doc2_llm": 24578.2,
+        "face": 690.8,
+        "decision": 1.1,
+        "total": 84103.5
+      },
+      "client_ms": 84118.5
+    },
+    {
+      "id": "0063_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 1936.7,
+        "doc1_ocr": 17116.4,
+        "doc1_llm": 21498.8,
+        "doc2_classify": 1738.6,
+        "doc2_ocr": 15503.5,
+        "doc2_llm": 24584.7,
+        "face": 765.8,
+        "decision": 1.0,
+        "total": 82381.5
+      },
+      "client_ms": 82397.0
+    },
+    {
+      "id": "0064_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.2158,
+      "timings_ms": {
+        "doc1_classify": 1900.1,
+        "doc1_ocr": 17423.6,
+        "doc1_llm": 22776.9,
+        "doc2_classify": 1745.0,
+        "doc2_ocr": 15712.9,
+        "doc2_llm": 24219.8,
+        "face": 653.3,
+        "decision": 1.0,
+        "total": 83781.7
+      },
+      "client_ms": 83796.4
+    },
+    {
+      "id": "0065_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 2070.5,
+        "doc1_ocr": 17313.6,
+        "doc1_llm": 22040.3,
+        "doc2_classify": 1678.6,
+        "doc2_ocr": 14948.3,
+        "doc2_llm": 24603.7,
+        "face": 653.2,
+        "decision": 1.0,
+        "total": 82657.9
+      },
+      "client_ms": 82672.8
+    },
+    {
+      "id": "0066_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0628,
+      "timings_ms": {
+        "doc1_classify": 1931.9,
+        "doc1_ocr": 17887.9,
+        "doc1_llm": 21894.9,
+        "doc2_classify": 1712.7,
+        "doc2_ocr": 15721.8,
+        "doc2_llm": 24518.0,
+        "face": 682.6,
+        "decision": 0.9,
+        "total": 83670.0
+      },
+      "client_ms": 83684.8
+    },
+    {
+      "id": "0067_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 1897.8,
+        "doc1_ocr": 15797.9,
+        "doc1_llm": 25886.3,
+        "doc2_classify": 1768.6,
+        "doc2_ocr": 16862.5,
+        "doc2_llm": 22063.1,
+        "face": 651.4,
+        "decision": 1.1,
+        "total": 84279.6
+      },
+      "client_ms": 84297.1
+    },
+    {
+      "id": "0068_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH",
+        "NUMBER_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": false,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.1099,
+      "timings_ms": {
+        "doc1_classify": 1982.4,
+        "doc1_ocr": 16379.9,
+        "doc1_llm": 22468.3,
+        "doc2_classify": 1843.1,
+        "doc2_ocr": 17831.4,
+        "doc2_llm": 22417.3,
+        "face": 663.8,
+        "decision": 0.9,
+        "total": 82925.3
+      },
+      "client_ms": 82941.5
+    },
+    {
+      "id": "0069_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 1949.3,
+        "doc1_ocr": 18379.4,
+        "doc1_llm": 23822.1,
+        "doc2_classify": 1850.2,
+        "doc2_ocr": 15659.1,
+        "doc2_llm": 24917.4,
+        "face": 714.6,
+        "decision": 1.0,
+        "total": 86580.5
+      },
+      "client_ms": 86594.6
+    },
+    {
+      "id": "0070_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 2194.1,
+        "doc1_ocr": 18093.9,
+        "doc1_llm": 24059.4,
+        "doc2_classify": 1756.7,
+        "doc2_ocr": 15643.4,
+        "doc2_llm": 25214.4,
+        "face": 710.7,
+        "decision": 0.9,
+        "total": 86965.1
+      },
+      "client_ms": 86980.9
+    },
+    {
+      "id": "0071_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.1702,
+      "timings_ms": {
+        "doc1_classify": 1934.0,
+        "doc1_ocr": 16223.8,
+        "doc1_llm": 24598.6,
+        "doc2_classify": 1786.0,
+        "doc2_ocr": 17327.3,
+        "doc2_llm": 24683.0,
+        "face": 755.1,
+        "decision": 1.2,
+        "total": 86557.0
+      },
+      "client_ms": 86571.1
+    },
+    {
+      "id": "0072_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 1990.8,
+        "doc1_ocr": 17433.9,
+        "doc1_llm": 23154.9,
+        "doc2_classify": 1749.8,
+        "doc2_ocr": 15876.4,
+        "doc2_llm": 25470.6,
+        "face": 729.6,
+        "decision": 0.9,
+        "total": 85679.4
+      },
+      "client_ms": 85695.7
+    },
+    {
+      "id": "0073_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.3355,
+      "timings_ms": {
+        "doc1_classify": 1955.5,
+        "doc1_ocr": 18254.2,
+        "doc1_llm": 21138.9,
+        "doc2_classify": 1812.8,
+        "doc2_ocr": 15598.2,
+        "doc2_llm": 23192.9,
+        "face": 739.0,
+        "decision": 0.9,
+        "total": 81955.5
+      },
+      "client_ms": 81969.7
+    },
+    {
+      "id": "0074_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.0673,
+      "timings_ms": {
+        "doc1_classify": 1970.8,
+        "doc1_ocr": 15025.7,
+        "doc1_llm": 25559.4,
+        "doc2_classify": 1779.3,
+        "doc2_ocr": 17562.0,
+        "doc2_llm": 22855.1,
+        "face": 734.3,
+        "decision": 1.1,
+        "total": 84756.9
+      },
+      "client_ms": 84771.2
+    },
+    {
+      "id": "0075_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.1351,
+      "timings_ms": {
+        "doc1_classify": 2073.6,
+        "doc1_ocr": 15706.4,
+        "doc1_llm": 24296.9,
+        "doc2_classify": 1559.5,
+        "doc2_ocr": 17514.5,
+        "doc2_llm": 21698.0,
+        "face": 673.7,
+        "decision": 0.9,
+        "total": 82851.8
+      },
+      "client_ms": 82867.0
+    },
+    {
+      "id": "0076_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.1445,
+      "timings_ms": {
+        "doc1_classify": 1894.0,
+        "doc1_ocr": 16908.2,
+        "doc1_llm": 22690.4,
+        "doc2_classify": 1804.7,
+        "doc2_ocr": 16054.4,
+        "doc2_llm": 25618.8,
+        "face": 655.2,
+        "decision": 1.1,
+        "total": 84973.6
+      },
+      "client_ms": 84988.9
+    },
+    {
+      "id": "0077_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH",
+        "NAME_MISMATCH",
+        "NAME_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 2000.5,
+        "doc1_ocr": 16318.4,
+        "doc1_llm": 25229.1,
+        "doc2_classify": 1774.6,
+        "doc2_ocr": 17614.8,
+        "doc2_llm": 22800.7,
+        "face": 753.0,
+        "decision": 1.8,
+        "total": 85743.0
+      },
+      "client_ms": 85758.8
+    },
+    {
+      "id": "0078_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 1920.3,
+        "doc1_ocr": 15626.2,
+        "doc1_llm": 24459.6,
+        "doc2_classify": 1774.7,
+        "doc2_ocr": 17420.0,
+        "doc2_llm": 22325.8,
+        "face": 688.5,
+        "decision": 1.1,
+        "total": 83529.6
+      },
+      "client_ms": 83547.6
+    },
+    {
+      "id": "0079_face_impostor",
+      "kind": "face_impostor",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.0,
+      "timings_ms": {
+        "doc1_classify": 1994.6,
+        "doc1_ocr": 16085.3,
+        "doc1_llm": 24524.8,
+        "doc2_classify": 1825.0,
+        "doc2_ocr": 17433.0,
+        "doc2_llm": 21894.7,
+        "face": 702.4,
+        "decision": 1.0,
+        "total": 83762.2
+      },
+      "client_ms": 83777.1
+    },
+    {
+      "id": "0080_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8025,
+      "timings_ms": {
+        "doc1_classify": 2157.6,
+        "doc1_ocr": 17603.4,
+        "doc1_llm": 22828.6,
+        "doc2_classify": 1740.4,
+        "doc2_ocr": 16279.8,
+        "doc2_llm": 24361.6,
+        "face": 832.1,
+        "decision": 1.0,
+        "total": 84974.1
+      },
+      "client_ms": 84989.1
+    },
+    {
+      "id": "0081_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH",
+        "NAME_NOT_IN_TEXT",
+        "PAN_FORMAT_INVALID",
+        "SAME_DOCUMENT_TWICE"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": false
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8399,
+      "timings_ms": {
+        "doc1_classify": 1884.4,
+        "doc1_ocr": 15732.8,
+        "doc1_llm": 24659.6,
+        "doc2_classify": 1753.3,
+        "doc2_ocr": 17286.4,
+        "doc2_llm": 22507.1,
+        "face": 675.3,
+        "decision": 1.2,
+        "total": 83829.4
+      },
+      "client_ms": 83843.3
+    },
+    {
+      "id": "0082_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8578,
+      "timings_ms": {
+        "doc1_classify": 1901.7,
+        "doc1_ocr": 15385.4,
+        "doc1_llm": 24015.5,
+        "doc2_classify": 1700.4,
+        "doc2_ocr": 17556.2,
+        "doc2_llm": 22657.7,
+        "face": 658.8,
+        "decision": 1.1,
+        "total": 83220.2
+      },
+      "client_ms": 83235.1
+    },
+    {
+      "id": "0083_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_UNCERTAIN",
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.5691,
+      "timings_ms": {
+        "doc1_classify": 1979.0,
+        "doc1_ocr": 17919.6,
+        "doc1_llm": 24429.1,
+        "doc2_classify": 1841.1,
+        "doc2_ocr": 15888.6,
+        "doc2_llm": 25746.7,
+        "face": 764.7,
+        "decision": 1.0,
+        "total": 87806.9
+      },
+      "client_ms": 87821.5
+    },
+    {
+      "id": "0084_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8867,
+      "timings_ms": {
+        "doc1_classify": 1923.6,
+        "doc1_ocr": 17137.1,
+        "doc1_llm": 21890.8,
+        "doc2_classify": 1751.4,
+        "doc2_ocr": 15958.1,
+        "doc2_llm": 24878.9,
+        "face": 700.0,
+        "decision": 1.1,
+        "total": 83543.2
+      },
+      "client_ms": 83558.7
+    },
+    {
+      "id": "0085_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH",
+        "PAN_FORMAT_INVALID",
+        "SAME_DOCUMENT_TWICE"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": false
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.7534,
+      "timings_ms": {
+        "doc1_classify": 2078.8,
+        "doc1_ocr": 17556.3,
+        "doc1_llm": 23121.9,
+        "doc2_classify": 1686.2,
+        "doc2_ocr": 15537.9,
+        "doc2_llm": 25350.2,
+        "face": 672.2,
+        "decision": 1.2,
+        "total": 85334.3
+      },
+      "client_ms": 85349.4
+    },
+    {
+      "id": "0086_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.806,
+      "timings_ms": {
+        "doc1_classify": 1934.3,
+        "doc1_ocr": 15606.9,
+        "doc1_llm": 24652.9,
+        "doc2_classify": 1754.2,
+        "doc2_ocr": 17628.5,
+        "doc2_llm": 21711.8,
+        "face": 710.6,
+        "decision": 1.0,
+        "total": 83293.1
+      },
+      "client_ms": 83307.8
+    },
+    {
+      "id": "0087_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8683,
+      "timings_ms": {
+        "doc1_classify": 1950.5,
+        "doc1_ocr": 18143.5,
+        "doc1_llm": 23304.8,
+        "doc2_classify": 1847.8,
+        "doc2_ocr": 15714.9,
+        "doc2_llm": 25242.4,
+        "face": 704.8,
+        "decision": 1.3,
+        "total": 86207.1
+      },
+      "client_ms": 86221.7
+    },
+    {
+      "id": "0088_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.838,
+      "timings_ms": {
+        "doc1_classify": 1920.6,
+        "doc1_ocr": 17556.5,
+        "doc1_llm": 23927.9,
+        "doc2_classify": 1801.7,
+        "doc2_ocr": 15890.0,
+        "doc2_llm": 24861.6,
+        "face": 742.8,
+        "decision": 1.2,
+        "total": 85961.7
+      },
+      "client_ms": 85982.3
+    },
+    {
+      "id": "0089_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "FACE_UNCERTAIN",
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.6406,
+      "timings_ms": {
+        "doc1_classify": 2131.6,
+        "doc1_ocr": 17867.3,
+        "doc1_llm": 23430.8,
+        "doc2_classify": 1808.0,
+        "doc2_ocr": 15422.4,
+        "doc2_llm": 25374.4,
+        "face": 853.9,
+        "decision": 1.1,
+        "total": 86037.3
+      },
+      "client_ms": 86053.2
+    },
+    {
+      "id": "0090_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.836,
+      "timings_ms": {
+        "doc1_classify": 2100.2,
+        "doc1_ocr": 15909.2,
+        "doc1_llm": 24670.0,
+        "doc2_classify": 1789.1,
+        "doc2_ocr": 17587.4,
+        "doc2_llm": 21231.8,
+        "face": 733.8,
+        "decision": 0.9,
+        "total": 83290.3
+      },
+      "client_ms": 83304.2
+    },
+    {
+      "id": "0091_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.6682,
+      "timings_ms": {
+        "doc1_classify": 1897.7,
+        "doc1_ocr": 16064.2,
+        "doc1_llm": 22761.2,
+        "doc2_classify": 1822.6,
+        "doc2_ocr": 16836.0,
+        "doc2_llm": 22691.5,
+        "face": 632.4,
+        "decision": 1.2,
+        "total": 82076.5
+      },
+      "client_ms": 82090.3
+    },
+    {
+      "id": "0092_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.754,
+      "timings_ms": {
+        "doc1_classify": 1961.9,
+        "doc1_ocr": 17065.6,
+        "doc1_llm": 21422.2,
+        "doc2_classify": 1672.3,
+        "doc2_ocr": 16126.6,
+        "doc2_llm": 26313.8,
+        "face": 712.2,
+        "decision": 1.1,
+        "total": 84565.6
+      },
+      "client_ms": 84579.9
+    },
+    {
+      "id": "0093_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.9602,
+      "timings_ms": {
+        "doc1_classify": 2020.9,
+        "doc1_ocr": 16575.4,
+        "doc1_llm": 28134.5,
+        "doc2_classify": 1922.8,
+        "doc2_ocr": 17498.7,
+        "doc2_llm": 23873.5,
+        "face": 685.9,
+        "decision": 1.0,
+        "total": 90029.6
+      },
+      "client_ms": 90044.2
+    },
+    {
+      "id": "0094_name_mismatch",
+      "kind": "name_mismatch",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NAME_MISMATCH"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8138,
+      "timings_ms": {
+        "doc1_classify": 2177.9,
+        "doc1_ocr": 16170.1,
+        "doc1_llm": 27571.2,
+        "doc2_classify": 1787.9,
+        "doc2_ocr": 18465.3,
+        "doc2_llm": 25553.9,
+        "face": 770.3,
+        "decision": 2.2,
+        "total": 91731.8
+      },
+      "client_ms": 91747.6
+    },
+    {
+      "id": "0095_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.6675,
+      "timings_ms": {
+        "doc1_classify": 1976.7,
+        "doc1_ocr": 18376.2,
+        "doc1_llm": 26678.4,
+        "doc2_classify": 1908.0,
+        "doc2_ocr": 16301.9,
+        "doc2_llm": 26302.7,
+        "face": 682.9,
+        "decision": 1.2,
+        "total": 91547.7
+      },
+      "client_ms": 91563.2
+    },
+    {
+      "id": "0096_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID",
+        "NAME_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.922,
+      "timings_ms": {
+        "doc1_classify": 2057.5,
+        "doc1_ocr": 18355.6,
+        "doc1_llm": 23116.3,
+        "doc2_classify": 1737.7,
+        "doc2_ocr": 14920.5,
+        "doc2_llm": 25002.7,
+        "face": 715.9,
+        "decision": 1.0,
+        "total": 85193.4
+      },
+      "client_ms": 85208.8
+    },
+    {
+      "id": "0097_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID",
+        "NAME_DIFFERS",
+        "NAME_NOT_IN_TEXT"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.895,
+      "timings_ms": {
+        "doc1_classify": 1910.7,
+        "doc1_ocr": 19161.6,
+        "doc1_llm": 21711.8,
+        "doc2_classify": 1798.5,
+        "doc2_ocr": 15639.9,
+        "doc2_llm": 26127.1,
+        "face": 642.6,
+        "decision": 1.0,
+        "total": 86352.4
+      },
+      "client_ms": 86366.9
+    },
+    {
+      "id": "0098_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8598,
+      "timings_ms": {
+        "doc1_classify": 1983.7,
+        "doc1_ocr": 15396.8,
+        "doc1_llm": 25525.6,
+        "doc2_classify": 1666.3,
+        "doc2_ocr": 17858.0,
+        "doc2_llm": 22703.4,
+        "face": 706.5,
+        "decision": 1.0,
+        "total": 85137.1
+      },
+      "client_ms": 85151.8
+    },
+    {
+      "id": "0099_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8596,
+      "timings_ms": {
+        "doc1_classify": 1921.2,
+        "doc1_ocr": 16118.9,
+        "doc1_llm": 24622.0,
+        "doc2_classify": 1940.5,
+        "doc2_ocr": 18232.0,
+        "doc2_llm": 23664.2,
+        "face": 698.2,
+        "decision": 1.0,
+        "total": 86502.4
+      },
+      "client_ms": 86517.7
+    },
+    {
+      "id": "0100_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8536,
+      "timings_ms": {
+        "doc1_classify": 1884.7,
+        "doc1_ocr": 17315.8,
+        "doc1_llm": 22964.6,
+        "doc2_classify": 1724.8,
+        "doc2_ocr": 15922.9,
+        "doc2_llm": 24716.2,
+        "face": 638.7,
+        "decision": 1.2,
+        "total": 84532.0
+      },
+      "client_ms": 84546.9
+    },
+    {
+      "id": "0101_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.9028,
+      "timings_ms": {
+        "doc1_classify": 1963.9,
+        "doc1_ocr": 15706.5,
+        "doc1_llm": 25021.4,
+        "doc2_classify": 1883.5,
+        "doc2_ocr": 17046.9,
+        "doc2_llm": 23425.0,
+        "face": 694.4,
+        "decision": 1.0,
+        "total": 85050.2
+      },
+      "client_ms": 85065.8
+    },
+    {
+      "id": "0102_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8621,
+      "timings_ms": {
+        "doc1_classify": 1968.0,
+        "doc1_ocr": 17569.1,
+        "doc1_llm": 24289.5,
+        "doc2_classify": 1790.6,
+        "doc2_ocr": 17019.1,
+        "doc2_llm": 24749.6,
+        "face": 695.4,
+        "decision": 1.1,
+        "total": 87389.1
+      },
+      "client_ms": 87405.9
+    },
+    {
+      "id": "0103_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "PAN_FORMAT_INVALID",
+        "SAME_DOCUMENT_TWICE"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": false
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7949,
+      "timings_ms": {
+        "doc1_classify": 2059.1,
+        "doc1_ocr": 17595.1,
+        "doc1_llm": 24216.2,
+        "doc2_classify": 1667.3,
+        "doc2_ocr": 17502.2,
+        "doc2_llm": 23298.8,
+        "face": 725.4,
+        "decision": 1.0,
+        "total": 86341.8
+      },
+      "client_ms": 86360.7
+    },
+    {
+      "id": "0104_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7946,
+      "timings_ms": {
+        "doc1_classify": 1967.0,
+        "doc1_ocr": 16444.4,
+        "doc1_llm": 24473.3,
+        "doc2_classify": 1779.8,
+        "doc2_ocr": 17864.3,
+        "doc2_llm": 23281.3,
+        "face": 673.7,
+        "decision": 0.9,
+        "total": 85813.0
+      },
+      "client_ms": 85827.5
+    },
+    {
+      "id": "0105_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8172,
+      "timings_ms": {
+        "doc1_classify": 1931.6,
+        "doc1_ocr": 18071.1,
+        "doc1_llm": 22186.9,
+        "doc2_classify": 1763.1,
+        "doc2_ocr": 17025.9,
+        "doc2_llm": 25693.7,
+        "face": 717.5,
+        "decision": 1.5,
+        "total": 86677.5
+      },
+      "client_ms": 86694.4
+    },
+    {
+      "id": "0106_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8396,
+      "timings_ms": {
+        "doc1_classify": 2085.3,
+        "doc1_ocr": 18516.0,
+        "doc1_llm": 24339.4,
+        "doc2_classify": 1845.8,
+        "doc2_ocr": 16336.6,
+        "doc2_llm": 26063.9,
+        "face": 767.0,
+        "decision": 1.1,
+        "total": 89190.9
+      },
+      "client_ms": 89209.0
+    },
+    {
+      "id": "0107_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8243,
+      "timings_ms": {
+        "doc1_classify": 2020.9,
+        "doc1_ocr": 18169.5,
+        "doc1_llm": 23486.9,
+        "doc2_classify": 1834.5,
+        "doc2_ocr": 15791.1,
+        "doc2_llm": 24465.1,
+        "face": 702.1,
+        "decision": 1.1,
+        "total": 85771.8
+      },
+      "client_ms": 85788.6
+    },
+    {
+      "id": "0108_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "REJECTED",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID",
+        "FACE_MISMATCH"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.2901,
+      "timings_ms": {
+        "doc1_classify": 2054.5,
+        "doc1_ocr": 17284.3,
+        "doc1_llm": 23868.5,
+        "doc2_classify": 1767.1,
+        "doc2_ocr": 16365.0,
+        "doc2_llm": 26035.7,
+        "face": 651.0,
+        "decision": 1.3,
+        "total": 87378.2
+      },
+      "client_ms": 87392.5
+    },
+    {
+      "id": "0109_bad_checksum",
+      "kind": "bad_checksum",
+      "expected": "MANUAL_REVIEW",
+      "verdict": "MANUAL_REVIEW",
+      "reasons": [
+        "AADHAAR_CHECKSUM_INVALID"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8662,
+      "timings_ms": {
+        "doc1_classify": 1883.1,
+        "doc1_ocr": 16461.1,
+        "doc1_llm": 25945.2,
+        "doc2_classify": 1818.4,
+        "doc2_ocr": 17356.9,
+        "doc2_llm": 23276.7,
+        "face": 671.0,
+        "decision": 1.0,
+        "total": 86744.6
+      },
+      "client_ms": 86761.0
+    },
+    {
+      "id": "0110_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": false,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.9135,
+      "timings_ms": {
+        "doc1_classify": 1929.5,
+        "doc1_ocr": 15667.4,
+        "doc1_llm": 25238.2,
+        "doc2_classify": 1761.4,
+        "doc2_ocr": 17834.2,
+        "doc2_llm": 23512.4,
+        "face": 701.1,
+        "decision": 1.1,
+        "total": 85946.1
+      },
+      "client_ms": 85960.5
+    },
+    {
+      "id": "0111_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "NUMBER_NOT_IN_TEXT",
+        "PAN_FORMAT_INVALID",
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": false,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8719,
+      "timings_ms": {
+        "doc1_classify": 1933.8,
+        "doc1_ocr": 17134.6,
+        "doc1_llm": 25550.4,
+        "doc2_classify": 1871.2,
+        "doc2_ocr": 17009.1,
+        "doc2_llm": 22575.9,
+        "face": 733.1,
+        "decision": 1.5,
+        "total": 86079.0
+      },
+      "client_ms": 86095.0
+    },
+    {
+      "id": "0112_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8125,
+      "timings_ms": {
+        "doc1_classify": 2104.7,
+        "doc1_ocr": 17595.3,
+        "doc1_llm": 22535.9,
+        "doc2_classify": 1731.0,
+        "doc2_ocr": 16465.2,
+        "doc2_llm": 25090.0,
+        "face": 725.5,
+        "decision": 0.9,
+        "total": 85525.1
+      },
+      "client_ms": 85540.4
+    },
+    {
+      "id": "0113_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8709,
+      "timings_ms": {
+        "doc1_classify": 1923.1,
+        "doc1_ocr": 17037.8,
+        "doc1_llm": 25961.5,
+        "doc2_classify": 1877.6,
+        "doc2_ocr": 17323.5,
+        "doc2_llm": 22960.9,
+        "face": 692.5,
+        "decision": 1.0,
+        "total": 87087.5
+      },
+      "client_ms": 87102.2
+    },
+    {
+      "id": "0114_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.8096,
+      "timings_ms": {
+        "doc1_classify": 1952.9,
+        "doc1_ocr": 17125.6,
+        "doc1_llm": 22505.3,
+        "doc2_classify": 1720.9,
+        "doc2_ocr": 16265.9,
+        "doc2_llm": 24506.5,
+        "face": 695.9,
+        "decision": 1.2,
+        "total": 84080.4
+      },
+      "client_ms": 84095.5
+    },
+    {
+      "id": "0115_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.766,
+      "timings_ms": {
+        "doc1_classify": 1930.3,
+        "doc1_ocr": 16237.5,
+        "doc1_llm": 25745.0,
+        "doc2_classify": 1780.8,
+        "doc2_ocr": 17384.7,
+        "doc2_llm": 23983.9,
+        "face": 690.4,
+        "decision": 1.0,
+        "total": 87065.1
+      },
+      "client_ms": 87080.1
+    },
+    {
+      "id": "0116_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8526,
+      "timings_ms": {
+        "doc1_classify": 1932.4,
+        "doc1_ocr": 15124.2,
+        "doc1_llm": 25317.6,
+        "doc2_classify": 1730.6,
+        "doc2_ocr": 17635.9,
+        "doc2_llm": 23657.2,
+        "face": 731.3,
+        "decision": 1.7,
+        "total": 85402.7
+      },
+      "client_ms": 85419.4
+    },
+    {
+      "id": "0117_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": true,
+      "face_score": 0.7256,
+      "timings_ms": {
+        "doc1_classify": 2165.9,
+        "doc1_ocr": 18331.8,
+        "doc1_llm": 22165.4,
+        "doc2_classify": 1782.4,
+        "doc2_ocr": 15779.1,
+        "doc2_llm": 24494.0,
+        "face": 753.4,
+        "decision": 1.0,
+        "total": 84722.4
+      },
+      "client_ms": 84738.6
+    },
+    {
+      "id": "0118_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.8705,
+      "timings_ms": {
+        "doc1_classify": 1895.2,
+        "doc1_ocr": 15822.1,
+        "doc1_llm": 25567.4,
+        "doc2_classify": 1738.3,
+        "doc2_ocr": 17877.4,
+        "doc2_llm": 23176.2,
+        "face": 635.5,
+        "decision": 1.1,
+        "total": 86079.8
+      },
+      "client_ms": 86095.1
+    },
+    {
+      "id": "0119_underage",
+      "kind": "underage",
+      "expected": "REJECTED",
+      "verdict": "REJECTED",
+      "reasons": [
+        "UNDERAGE_CONFIRMED"
+      ],
+      "fields": {
+        "aadhaar": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        },
+        "pan": {
+          "name": true,
+          "dob": true,
+          "doc_number": true,
+          "doc_type": true
+        }
+      },
+      "classifier_right": false,
+      "face_score": 0.7111,
+      "timings_ms": {
+        "doc1_classify": 2094.2,
+        "doc1_ocr": 15716.9,
+        "doc1_llm": 25200.8,
+        "doc2_classify": 1821.7,
+        "doc2_ocr": 17990.9,
+        "doc2_llm": 23955.9,
+        "face": 844.9,
+        "decision": 1.0,
+        "total": 86783.9
+      },
+      "client_ms": 86798.9
+    }
+  ],
+  "separator_comparison": {
+    " ": {
+      "documents": 40,
+      "all_four": {
+        "k": 19,
+        "n": 40,
+        "rate": 0.475,
+        "ci95": [
+          0.3294,
+          0.625
+        ]
+      },
+      "per_field": {
+        "name": {
+          "k": 35,
+          "n": 40,
+          "rate": 0.875,
+          "ci95": [
+            0.7389,
+            0.9454
+          ]
+        },
+        "dob": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "doc_number": {
+          "k": 38,
+          "n": 40,
+          "rate": 0.95,
+          "ci95": [
+            0.835,
+            0.9862
+          ]
+        },
+        "doc_type": {
+          "k": 21,
+          "n": 40,
+          "rate": 0.525,
+          "ci95": [
+            0.375,
+            0.6706
+          ]
+        }
+      },
+      "llm_ms": {
+        "n": 40,
+        "p50": 30451.9,
+        "p95": 34087.6,
+        "max": 34427.9
+      },
+      "text_check": {
+        "flagged": 5,
+        "wrong_among_passed": {
+          "k": 16,
+          "n": 35,
+          "rate": 0.45714285714285713,
+          "ci95": [
+            0.3047,
+            0.6181
+          ]
+        }
+      }
+    },
+    " | ": {
+      "documents": 40,
+      "all_four": {
+        "k": 34,
+        "n": 40,
+        "rate": 0.85,
+        "ci95": [
+          0.7093,
+          0.9294
+        ]
+      },
+      "per_field": {
+        "name": {
+          "k": 35,
+          "n": 40,
+          "rate": 0.875,
+          "ci95": [
+            0.7389,
+            0.9454
+          ]
+        },
+        "dob": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "doc_number": {
+          "k": 39,
+          "n": 40,
+          "rate": 0.975,
+          "ci95": [
+            0.8712,
+            0.9956
+          ]
+        },
+        "doc_type": {
+          "k": 39,
+          "n": 40,
+          "rate": 0.975,
+          "ci95": [
+            0.8712,
+            0.9956
+          ]
+        }
+      },
+      "llm_ms": {
+        "n": 40,
+        "p50": 30607.2,
+        "p95": 34714.7,
+        "max": 35814.6
+      },
+      "text_check": {
+        "flagged": 4,
+        "wrong_among_passed": {
+          "k": 2,
+          "n": 36,
+          "rate": 0.05555555555555555,
+          "ci95": [
+            0.0154,
+            0.1814
+          ]
+        }
+      }
+    }
+  }
+}

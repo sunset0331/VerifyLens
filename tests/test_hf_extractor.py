@@ -77,7 +77,8 @@ def libs(monkeypatch):
 
 
 def _with_ocr(extractor, text="INCOME TAX DEPARTMENT | Name: Ravi Sharma | ABCPS1234K"):
-    extractor._ocr = types.SimpleNamespace(extract=lambda image: {"raw_text": text})
+    blocks = [(t.strip(), 0.99) for t in text.split("|") if t.strip()]
+    extractor._ocr = types.SimpleNamespace(get_raw_text_blocks=lambda image: blocks)
     return extractor
 
 
@@ -121,3 +122,32 @@ def test_router_and_environment_select_the_backend(libs, monkeypatch):
     cfg = load_config()
     assert cfg.extraction.mode == "ocr_llm_hf" and cfg.extraction.hf_adapter == "someone/verifylens-qlora"
     assert cfg.api.audit_log == ""
+
+
+def test_ocr_blocks_reach_the_model_joined_as_in_training(libs):
+    # Training text separates its pieces with " | " (OCR_TEMPLATES); serving must do the same.
+    from src.document.ocr_llm_extractor import BLOCK_SEPARATOR
+    from src.training.dataset import OCR_TEMPLATES
+
+    assert all(BLOCK_SEPARATOR in template for template in OCR_TEMPLATES.values())
+    ex = HFOCRLLMExtractor()
+    ex._ocr = types.SimpleNamespace(get_raw_text_blocks=lambda image: [("INCOME TAX DEPARTMENT", 0.9), ("ABCPS1234K", 0.8)])
+    assert ex.read_text(Image.new("RGB", (4, 4))) == "INCOME TAX DEPARTMENT | ABCPS1234K"
+    prompts = []
+    ex._tokenizer.apply_chat_template = lambda messages, **kw: prompts.append(messages[-1]["content"]) or "PROMPT"
+    ex.extract(Image.new("RGB", (4, 4)))
+    assert "Document OCR text:\nINCOME TAX DEPARTMENT | ABCPS1234K\n" in prompts[0]
+
+
+def test_ocr_and_model_time_are_reported_separately(libs):
+    result = _with_ocr(HFOCRLLMExtractor()).extract(Image.new("RGB", (4, 4)))
+    assert result.ocr_latency_ms is not None and result.latency_ms is not None
+    assert _with_ocr(HFOCRLLMExtractor(), text="  ").extract(Image.new("RGB", (4, 4))).ocr_latency_ms is not None
+
+
+def test_cpu_threads_come_from_the_environment(monkeypatch):
+    from src.utils.config import load_config
+
+    assert load_config().runtime.cpu_threads == 0
+    monkeypatch.setenv("VERIFYLENS_CPU_THREADS", "2")
+    assert load_config().runtime.cpu_threads == 2

@@ -160,6 +160,26 @@ What this shows:
 
 All metrics, the training log and the run settings are in [`results/peft/`](results/peft/). An earlier README figure (80% on 50 samples) came from a small, differently built sample and is superseded by this run.
 
+### End to end, on two CPU cores
+
+The whole service, tested the way a user reaches it: 120 applications sent over HTTP to the API server, pinned to two CPU cores (the size of a free Hugging Face Space). Each application is an Aadhaar card, a PAN card and a selfie. The cards are rendered with synthetic identities (held-out names, valid check digits, marked SPECIMEN) and real LFW face photos, then photographed (tilt, blur, lighting). Commit `614b774`, Kaggle CPU kernel `kaggle/e2e_cpu`. Brackets are Wilson 95% intervals.
+
+| Application | n | Verdict as expected | Expected reason found |
+|---|---|---|---|
+| genuine | 60 | 65.0% [52–76] approved | – |
+| selfie of someone else | 20 | 100% [84–100] rejected | 100% |
+| PAN card with another name | 15 | 100% [80–100] rejected | 100% |
+| Aadhaar number with a broken check digit | 15 | 93.3% [70–99] sent to review | 93.3% |
+| under 18 | 10 | 100% [72–100] rejected | 100% |
+
+- **Every application gets a verdict:** 120 of 120, no server errors; 81.7% [74–88] match the verdict the true fields give.
+- **Why genuine applicants are not approved** (21 of 60; one can have several reasons): an uncertain face match (12), a value the model read that is not printed in the OCR text (9: 7 names, 3 numbers), and a PAN number that fails its format check (4). The not-in-text check is the guard from the evaluation above, now in the decision engine. On its own it holds up 3 genuine applications (5 points of automatic approval). On 40 cards read again offline it flags 4, and 2 of the 36 it lets through are wrong (5.6% [2–18]).
+- **Fields through the API:** all four right on 86.7% of Aadhaar cards and 91.7% of PAN cards.
+- **The OCR text has to look like the training text:** joined with " | ", as the model was trained, all four fields are right on 85% of cards; joined with spaces, on 48%.
+- **Time:** 86 s per application at the median. Each card spends about 24 s in the language model, 17 s in OCR and 2 s in the CLIP classifier, which names the document type correctly only 57.5% of the time (the language model: 96–100%). The server peaks at 11 GB of memory. The speed work to bring this down is in progress.
+
+Full report: [`results/e2e/report.md`](results/e2e/report.md); reproduce with `kaggle/e2e_cpu/run.py`.
+
 ## Example OCR → JSON Flow
 
 Here is a real example of the pipeline running successfully:

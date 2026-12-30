@@ -78,12 +78,25 @@ class APIConfig:
 
 
 @dataclass
+class RuntimeConfig:
+    # CPU threads for PyTorch and PaddleOCR. 0 keeps each library's default, which is
+    # sized for a whole machine (PaddleOCR asks for 10): on a 2-core container that
+    # oversubscribes the CPU. Set it to the cores the server actually has.
+    cpu_threads: int = 0
+    # PaddleOCR's oneDNN (MKL-DNN) CPU path. Off by default: with paddlepaddle 3.3 it fails
+    # on the PP-OCRv6 detection model ("ConvertPirAttribute2RuntimeAttribute not support",
+    # https://github.com/PaddlePaddle/Paddle/issues/77340), so every document fails OCR.
+    ocr_mkldnn: bool = False
+
+
+@dataclass
 class AppConfig:
     vlm: VLMConfig = field(default_factory=VLMConfig)
     face: FaceConfig = field(default_factory=FaceConfig)
     lora: LoraConfig = field(default_factory=LoraConfig)
     api: APIConfig = field(default_factory=APIConfig)
     extraction: ExtractionConfig = field(default_factory=ExtractionConfig)
+    runtime: RuntimeConfig = field(default_factory=RuntimeConfig)
 
 
 def _filter(dc_class, d: dict) -> dict:
@@ -119,6 +132,10 @@ def load_config(path: Path = CONFIG_PATH) -> AppConfig:
             setattr(cfg.extraction, attr, os.environ[var])
     if os.environ.get("VERIFYLENS_AUDIT_LOG") is not None:
         cfg.api.audit_log = os.environ["VERIFYLENS_AUDIT_LOG"]
+    if os.environ.get("VERIFYLENS_CPU_THREADS"):
+        cfg.runtime.cpu_threads = int(os.environ["VERIFYLENS_CPU_THREADS"])
+    if os.environ.get("VERIFYLENS_OCR_MKLDNN"):
+        cfg.runtime.ocr_mkldnn = os.environ["VERIFYLENS_OCR_MKLDNN"].strip().lower() in ("1", "true", "yes")
 
     return cfg
 

@@ -33,6 +33,10 @@ import tarfile
 import time
 
 MODE = "full"  # "smoke" or "full"
+# "fast": the speed study's choices (Q5_K_M GGUF from the verifylens-speed-cpu kernel, mobile
+# OCR without page preprocessing, no CLIP). "baseline": the float32 model with its adapter,
+# PaddleOCR's default models with page preprocessing, and CLIP, as the run before them.
+PROFILE = "fast"
 
 OUT = "/kaggle/working/out"
 CODE = "/tmp/VerifyLens"
@@ -115,14 +119,15 @@ def main() -> None:
     settings = SETTINGS[MODE]
     os.makedirs(OUT, exist_ok=True)
     commit = fetch_code()
-    print(f"mode={MODE} commit={commit} python={platform.python_version()} cpu={cpu_model()} "
+    print(f"mode={MODE} profile={PROFILE} commit={commit} python={platform.python_version()} cpu={cpu_model()} "
           f"cores={os.cpu_count()}", flush=True)
 
     # 1. The Docker image's packages, in a clean environment on the image's Python (3.12;
     # Kaggle's own is newer and has no ensurepip). uv fetches that Python if needed.
     sh(f"{sys.executable} -m pip install -q uv")
     sh(f"{sys.executable} -m uv venv --clear --seed --python 3.12 {VENV}")
-    sh(f"{PY} -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-docker.txt")
+    sh(f"{PY} -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu "
+       f"--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -r requirements-docker.txt")
     sh(f"{PY} -m pip install -q --no-deps facenet-pytorch==2.6.0")
     sh(f"{PY} -m pip install -q faker==40.69.0 httpx==0.29.0")  # test-only: case builder and client
     installed = time.time()
@@ -134,9 +139,15 @@ def main() -> None:
     shutil.copy(f"{CASES}/manifest.json", f"{OUT}/cases_manifest.json")
     shutil.copy(f"{CASES}/cases.jsonl", f"{OUT}/cases.jsonl")
 
-    env = {**os.environ, "VERIFYLENS_EXTRACTION_MODE": "ocr_llm_hf", "VERIFYLENS_HF_ADAPTER": adapter,
-           "VERIFYLENS_CPU_THREADS": str(THREADS), "OMP_NUM_THREADS": str(THREADS), "MKL_NUM_THREADS": str(THREADS),
-           "VERIFYLENS_AUDIT_LOG": f"{OUT}/decisions.jsonl", "HF_HOME": "/tmp/hf", "PYTHONUNBUFFERED": "1"}
+    env = {**os.environ, "VERIFYLENS_CPU_THREADS": str(THREADS), "OMP_NUM_THREADS": str(THREADS),
+           "MKL_NUM_THREADS": str(THREADS), "VERIFYLENS_AUDIT_LOG": f"{OUT}/decisions.jsonl", "HF_HOME": "/tmp/hf",
+           "PYTHONUNBUFFERED": "1"}
+    if PROFILE == "fast":
+        gguf = find_one("/kaggle/input/**/verifylens-q5_k_m.gguf", "Q5_K_M GGUF (verifylens-speed-cpu output)")
+        env.update(VERIFYLENS_EXTRACTION_MODE="ocr_llm_gguf", VERIFYLENS_GGUF_MODEL=gguf)
+    else:
+        env.update(VERIFYLENS_EXTRACTION_MODE="ocr_llm_hf", VERIFYLENS_HF_ADAPTER=adapter,
+                   VERIFYLENS_OCR_DOC_PREPROCESS="1", VERIFYLENS_OCR_MODELS="default", VERIFYLENS_DOC_CLASSIFIER="clip")
 
     # Download every model once, so the server's cold start is loading from disk, as it
     # would be in an image with the models baked in, not downloading.
@@ -169,7 +180,7 @@ def main() -> None:
        f"--documents {settings['ablation_docs']}", env=env)
 
     # 6. Report.
-    run = {"mode": MODE, "commit": commit[:7], "cpu": cpu_model(), "cores_used": len(CORES.split(",")) if pin else os.cpu_count(),
+    run = {"mode": MODE, "profile": PROFILE, "commit": commit[:7], "cpu": cpu_model(), "cores_used": len(CORES.split(",")) if pin else os.cpu_count(),
            "threads_per_library": THREADS, "python": platform.python_version(),
            "server_peak_rss_mb": rss, "install_minutes": round((installed - start) / 60, 1),
            "model_download_minutes": download_minutes,

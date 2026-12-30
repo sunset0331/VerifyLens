@@ -122,7 +122,9 @@ class OCRLLMExtractor(DocumentExtractor):
 
     def _get_ocr(self) -> OCRExtractor:
         if self._ocr is None:
-            self._ocr = OCRExtractor(cpu_threads=config.runtime.cpu_threads, mkldnn=config.runtime.ocr_mkldnn)
+            rt = config.runtime
+            self._ocr = OCRExtractor(cpu_threads=rt.cpu_threads, mkldnn=rt.ocr_mkldnn,
+                                     doc_preprocess=rt.ocr_doc_preprocess, models=rt.ocr_models)
         return self._ocr
 
     def read_text(self, image: Image.Image) -> str:

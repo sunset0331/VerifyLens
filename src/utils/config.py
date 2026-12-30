@@ -8,7 +8,7 @@ import os
 import yaml
 from pathlib import Path
 from dataclasses import dataclass, field
-from typing import List
+from typing import List, Optional
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -68,6 +68,14 @@ class ExtractionConfig:
     hf_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
     hf_adapter: str = ""  # PEFT adapter folder or Hub repo id; empty = base model
 
+    # ── OCR + LLM on llama.cpp (mode "ocr_llm_gguf": CPU serving) ─────────────
+    gguf_model: str = ""  # a .gguf file, or "owner/repo/file.gguf" on the Hub; hf_model gives the chat template
+
+    # Document type from the CLIP image classifier ("clip"), or from the language model's
+    # own reading of the text ("none": no classifier is loaded). "none" by default: CLIP
+    # named the type right on 57.5 % of end-to-end cards, the language model on 96-100 %.
+    doc_classifier: str = "none"
+
 
 @dataclass
 class APIConfig:
@@ -87,6 +95,15 @@ class RuntimeConfig:
     # on the PP-OCRv6 detection model ("ConvertPirAttribute2RuntimeAttribute not support",
     # https://github.com/PaddlePaddle/Paddle/issues/77340), so every document fails OCR.
     ocr_mkldnn: bool = False
+    # PaddleOCR's page preprocessing (whole-page orientation and unwarping) before the text
+    # is found. None keeps the library's default; False skips it, for photos of cards that
+    # are already upright and flat.
+    # Off by default: on the end-to-end test cards the speed study (results/speed) found the
+    # mobile models without it read every true field (60/60) in 4.4 s, against 16.0 s.
+    ocr_doc_preprocess: Optional[bool] = False
+    # "default" keeps PaddleOCR's own text detection and recognition models; "mobile" asks
+    # for its small ones, which are built for CPUs.
+    ocr_models: str = "mobile"
 
 
 @dataclass
@@ -104,6 +121,10 @@ def _filter(dc_class, d: dict) -> dict:
     import dataclasses
     valid = {f.name for f in dataclasses.fields(dc_class)}
     return {k: v for k, v in d.items() if k in valid}
+
+
+def _flag(value: str) -> bool:
+    return value.strip().lower() in ("1", "true", "yes")
 
 
 def load_config(path: Path = CONFIG_PATH) -> AppConfig:
@@ -126,7 +147,8 @@ def load_config(path: Path = CONFIG_PATH) -> AppConfig:
         cfg.extraction = ExtractionConfig(**_filter(ExtractionConfig, raw["extraction"]))
 
     # Environment overrides, so a container can be configured without editing files.
-    env = {"VERIFYLENS_EXTRACTION_MODE": "mode", "VERIFYLENS_HF_MODEL": "hf_model", "VERIFYLENS_HF_ADAPTER": "hf_adapter"}
+    env = {"VERIFYLENS_EXTRACTION_MODE": "mode", "VERIFYLENS_HF_MODEL": "hf_model", "VERIFYLENS_HF_ADAPTER": "hf_adapter",
+           "VERIFYLENS_GGUF_MODEL": "gguf_model", "VERIFYLENS_DOC_CLASSIFIER": "doc_classifier"}
     for var, attr in env.items():
         if os.environ.get(var) is not None:
             setattr(cfg.extraction, attr, os.environ[var])
@@ -135,7 +157,11 @@ def load_config(path: Path = CONFIG_PATH) -> AppConfig:
     if os.environ.get("VERIFYLENS_CPU_THREADS"):
         cfg.runtime.cpu_threads = int(os.environ["VERIFYLENS_CPU_THREADS"])
     if os.environ.get("VERIFYLENS_OCR_MKLDNN"):
-        cfg.runtime.ocr_mkldnn = os.environ["VERIFYLENS_OCR_MKLDNN"].strip().lower() in ("1", "true", "yes")
+        cfg.runtime.ocr_mkldnn = _flag(os.environ["VERIFYLENS_OCR_MKLDNN"])
+    if os.environ.get("VERIFYLENS_OCR_DOC_PREPROCESS"):
+        cfg.runtime.ocr_doc_preprocess = _flag(os.environ["VERIFYLENS_OCR_DOC_PREPROCESS"])
+    if os.environ.get("VERIFYLENS_OCR_MODELS"):
+        cfg.runtime.ocr_models = os.environ["VERIFYLENS_OCR_MODELS"].strip().lower()
 
     return cfg
 

@@ -20,6 +20,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.decision.text_check import text_problems  # noqa: E402
+from src.evaluation.e2e_cases import cards_in_turns, load_cases  # noqa: E402
 from src.document.extractor_router import get_extractor  # noqa: E402
 from src.training.scoring import score_row  # noqa: E402
 from src.utils.config import config  # noqa: E402
@@ -40,17 +41,11 @@ def main() -> None:
     ex = config.extraction
     extractor = get_extractor(mode=ex.mode, ocr_llm_model=ex.ocr_llm_model, ocr_llm_adapter_path=ex.ocr_llm_adapter_path,
                               ocr_llm_max_tokens=ex.ocr_llm_max_tokens, hf_model=ex.hf_model,
-                              hf_adapter=ex.hf_adapter or None)
+                              hf_adapter=ex.hf_adapter or None, gguf_model=ex.gguf_model or None,
+                              cpu_threads=config.runtime.cpu_threads)
     ocr = extractor._get_ocr()
 
-    cases = [json.loads(line) for line in (args.cases / "cases.jsonl").read_text().splitlines() if line.strip()]
-    # Take the cases in turn from each kind of application, so every kind is represented.
-    by_kind = {}
-    for case in cases:
-        by_kind.setdefault(case["kind"], []).append(case)
-    turns = [c for group in zip(*by_kind.values()) for c in group]
-    rest = [c for c in cases if c not in turns]
-    cards = [(case, kind) for case in turns + rest for kind in ("aadhaar", "pan")][: args.documents]
+    cards = cards_in_turns(load_cases(args.cases), args.documents)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w") as f:
         for i, (case, kind) in enumerate(cards, start=1):

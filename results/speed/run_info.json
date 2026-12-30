@@ -1,0 +1,18 @@
+{
+  "mode": "full",
+  "commit": "833737d",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "cores_used": 2,
+  "threads_per_library": 2,
+  "python": "3.13.18",
+  "cards": 60,
+  "gguf_mib": {
+    "verifylens-f16.gguf": 2950,
+    "verifylens-q4_k_m.gguf": 940,
+    "verifylens-q5_k_m.gguf": 1073,
+    "verifylens-q8_0.gguf": 1570
+  },
+  "install_minutes": 11.0,
+  "convert_minutes": 5.4,
+  "measure_minutes": 158.4
+}

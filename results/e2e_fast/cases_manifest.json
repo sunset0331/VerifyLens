@@ -1,0 +1,13 @@
+{
+  "size": "full",
+  "seed": 7,
+  "built_on": "2026-12-30",
+  "counts": {
+    "genuine": 60,
+    "face_impostor": 20,
+    "name_mismatch": 15,
+    "bad_checksum": 15,
+    "underage": 10
+  },
+  "face_people_available": 1680
+}

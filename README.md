@@ -176,9 +176,36 @@ The whole service, tested the way a user reaches it: 120 applications sent over 
 - **Why genuine applicants are not approved** (21 of 60; one can have several reasons): an uncertain face match (12), a value the model read that is not printed in the OCR text (9: 7 names, 3 numbers), and a PAN number that fails its format check (4). The not-in-text check is the guard from the evaluation above, now in the decision engine. On its own it holds up 3 genuine applications (5 points of automatic approval). On 40 cards read again offline it flags 4, and 2 of the 36 it lets through are wrong (5.6% [2–18]).
 - **Fields through the API:** all four right on 86.7% of Aadhaar cards and 91.7% of PAN cards.
 - **The OCR text has to look like the training text:** joined with " | ", as the model was trained, all four fields are right on 85% of cards; joined with spaces, on 48%.
-- **Time:** 86 s per application at the median. Each card spends about 24 s in the language model, 17 s in OCR and 2 s in the CLIP classifier, which names the document type correctly only 57.5% of the time (the language model: 96–100%). The server peaks at 11 GB of memory. The speed work to bring this down is in progress.
+- **Time:** 86 s per application at the median. Each card spends about 24 s in the language model, 17 s in OCR and 2 s in the CLIP classifier, which names the document type correctly only 57.5% of the time (the language model: 96–100%). The server peaks at 11 GB of memory.
 
 Full report: [`results/e2e/report.md`](results/e2e/report.md); reproduce with `kaggle/e2e_cpu/run.py`.
+
+### Faster on CPU
+
+A speed study on 60 of the same cards ([`results/speed/`](results/speed/speed_report.md), `scripts/speed_study.py`) measured each language-model precision and OCR setting on the same two cores:
+
+| Language model | All four fields | Document type | s per card | Peak memory |
+|---|---|---|---|---|
+| float32 + LoRA adapter (before) | 86.7% | 96.7% | 21.5 | 9.3 GB |
+| GGUF Q8_0 | 91.7% | 95.0% | 9.8 | 2.2 GB |
+| **GGUF Q5_K_M** | **91.7%** | **96.7%** | **7.9** | **1.7 GB** |
+| GGUF Q4_K_M | 76.7% | 83.3% | 6.2 | 2.1 GB |
+
+Q4_K_M is the fastest, but it types 10 of 60 cards wrong, and an Aadhaar card typed as anything else skips its checksum, so the service uses Q5_K_M (the adapter merged into the base model, then quantized with llama.cpp). PaddleOCR's mobile models without page preprocessing read a card in 4.4 s instead of 16.0 s, with every true field still in the text (60/60). These are now the defaults, and CLIP is off: the document type comes from the language model.
+
+The same 120 applications with these settings ([`results/e2e_fast/`](results/e2e_fast/report.md)):
+
+| | before | now |
+|---|---|---|
+| Time per application (median) | 86.0 s | **24.0 s** |
+| Cold start | 112 s | **37 s** |
+| Peak memory | 11.1 GB | **3.1 GB** |
+| Verdict as expected | 81.7% [74–88] | **83.3%** [76–89] |
+| Genuine applicants approved automatically | 65.0% [52–76] | **68.3%** [56–79] |
+| All four fields right, Aadhaar / PAN | 86.7% / 91.7% | **94.2% / 95.0%** |
+| Document type right | 57.5% (CLIP) | **99.2%** (from the text) |
+
+Impostor selfies, name mismatches and minors are still all rejected, and 14 of 15 broken check digits still go to review. Cleaner OCR text also means fewer readings the not-in-text check has to stop: it holds up 4 genuine applications instead of 10. To serve the GGUF model, set `VERIFYLENS_EXTRACTION_MODE=ocr_llm_gguf` and `VERIFYLENS_GGUF_MODEL` to the file (local, or `owner/repo/file.gguf` on the Hub).
 
 ## Example OCR → JSON Flow
 
@@ -292,7 +319,7 @@ VerifyLens/
 - **Field Performance Variation:** Model performance is not uniform across fields: on held-out names, names are the weakest (79.8%) and document type the strongest (100%).
 - **Face Verification Baseline:** The facial verification backend currently uses MTCNN + InceptionResnetV1, which is effective but serves as a baseline compared to modern ArcFace/RetinaFace architectures.
 - **Decision Thresholds:** The face thresholds are provisional until face matching is evaluated on real pairs. ID numbers are checked for form, not looked up in any registry.
-- **Platform Constraints:** This repository is heavily optimized for Apple Silicon (macOS) via MLX and currently assumes it as the intended local inference environment.
+- **Platform Constraints:** the MLX back ends run only on Apple Silicon. On Linux, the PyTorch and GGUF back ends run on CPU (the GGUF one is the measured CPU setup above).
 
 ## Future Improvements
 

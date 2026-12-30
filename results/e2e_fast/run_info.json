@@ -1,0 +1,13 @@
+{
+  "mode": "full",
+  "profile": "fast",
+  "commit": "d6fa081",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "cores_used": 2,
+  "threads_per_library": 2,
+  "python": "3.13.18",
+  "server_peak_rss_mb": 3073,
+  "install_minutes": 9.5,
+  "model_download_minutes": 0.5,
+  "serving_minutes": 55.2
+}
